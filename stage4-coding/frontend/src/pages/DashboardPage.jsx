@@ -30,6 +30,7 @@ export default function DashboardPage() {
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [daysFilter, setDaysFilter] = useState('any');
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const hasProjects = projects.length > 0;
 
   const statusCounts = useMemo(() => countByStatus(projects), [projects]);
@@ -38,7 +39,8 @@ export default function DashboardPage() {
     [projects, query, statusFilter, daysFilter],
   );
   const hasActiveFilters = query.trim() !== '' || statusFilter !== 'all' || daysFilter !== 'any';
-  const showSidebar = !loadError && (isLoading || hasProjects);
+  const canFilter = !loadError && (isLoading || hasProjects);
+  const showSidebar = canFilter && filtersOpen;
 
   useEffect(() => {
     let ignore = false;
@@ -206,7 +208,26 @@ export default function DashboardPage() {
             </p>
           </div>
 
-          {hasProjects && <CreateProjectButton onClick={openModal} />}
+          {hasProjects && (
+            <div className="dashboard__actions">
+              <button
+                type="button"
+                className={`dashboard__filters-btn ${filtersOpen ? 'dashboard__filters-btn--open' : ''}`}
+                aria-expanded={filtersOpen}
+                onClick={() => setFiltersOpen((open) => !open)}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M4 6h16M7 12h10M10 18h4" />
+                </svg>
+                Filters
+                {hasActiveFilters && !filtersOpen && (
+                  <span className="dashboard__filters-dot" aria-label="Filters are on" />
+                )}
+              </button>
+              <CreateProjectButton onClick={openModal} />
+            </div>
+          )}
         </header>
 
         {renderContent()}
