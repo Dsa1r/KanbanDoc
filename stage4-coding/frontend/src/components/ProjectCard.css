@@ -227,3 +227,7 @@
 .project-card__badges {
   justify-content: flex-start;
 }
+
+.project-card {
+  box-shadow: 0 4px 16px rgba(43, 58, 51, 0.06);
+}

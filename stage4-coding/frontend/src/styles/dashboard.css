@@ -1,5 +1,5 @@
 .dashboard-page {
-  --color-bg: #f6f1e7;
+  --color-bg: #faf7f1;
   --color-surface: #fffdf8;
   --color-border: #e6ded0;
   --color-text: #2b3a33;
@@ -221,4 +221,8 @@
   .dashboard-layout--closing .project-filters {
     animation: none;
   }
+}
+
+.dashboard__actions {
+  margin-top: 22px;
 }
