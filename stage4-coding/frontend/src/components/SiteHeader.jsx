@@ -5,6 +5,7 @@ import { CompassIcon, ChevronDownIcon, SettingsIcon, LogoutIcon } from './Icons.
 import './SiteHeader.css';
 
 const NAV_LINKS = [
+  { to: '/', label: 'Home', end: true },
   { to: '/dashboard', label: 'Projects', alsoActiveOn: '/projects/' },
   { to: '/roadmap', label: 'Roadmap' },
 ];
@@ -79,6 +80,7 @@ export default function SiteHeader() {
           <NavLink
             key={link.to}
             to={link.to}
+            end={link.end}
             className={({ isActive }) => {
               const active = isActive || (link.alsoActiveOn && pathname.startsWith(link.alsoActiveOn));
               return `site-header__nav-link ${active ? 'site-header__nav-link--active' : ''}`;
