@@ -221,10 +221,11 @@ export default function DashboardPage() {
       <main className="dashboard">
         <header className="dashboard__header">
           <div>
-            <p className="dashboard__eyebrow">Your workspace</p>
-            <h1 className="dashboard__title">My Project Workspaces</h1>
+            <h1 className="dashboard__title">
+              {displayName ? `Welcome back, ${displayName}` : 'Welcome back'}
+            </h1>
             <p className="dashboard__subtitle">
-              {summaryText || 'Manage ongoing projects and create new spaces for your work.'}
+              Pick up where you left off. Your next step is waiting.
             </p>
 
             {hasProjects && (
