@@ -226,3 +226,18 @@
 .dashboard__actions {
   margin-top: 22px;
 }
+
+.dashboard__header {
+  padding: 34px 36px;
+  margin-bottom: 28px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(43, 58, 51, 0.06);
+}
+
+@media (max-width: 600px) {
+  .dashboard__header {
+    padding: 24px 20px;
+  }
+}
