@@ -15,11 +15,15 @@ import {
   updateProject,
 } from '../services/projectsService.js';
 import { countByStatus, filterProjects } from '../utils/projectFilters.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import '../styles/dashboard.css';
 
 export default function DashboardPage() {
   const navigate = useNavigate();
 
+  const { user } = useAuth();
+  const firstName = (user?.name || '').trim().split(' ')[0];
+  const displayName = firstName ? firstName.charAt(0).toUpperCase() + firstName.slice(1) : '';
   const [projects, setProjects] = useState([]);
   const [summaryText, setSummaryText] = useState('');
   const [isLoading, setIsLoading] = useState(true);

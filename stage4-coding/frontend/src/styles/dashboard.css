@@ -241,3 +241,14 @@
     padding: 24px 20px;
   }
 }
+
+.dashboard__title {
+  margin-top: 0;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.dashboard__subtitle {
+  margin-top: 10px;
+}
