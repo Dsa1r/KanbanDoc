@@ -183,3 +183,25 @@
   border-radius: 50%;
   background: var(--color-primary);
 }
+
+.dashboard-layout--with-sidebar .project-filters {
+  animation: filters-slide-in 0.3s ease-out;
+}
+
+@keyframes filters-slide-in {
+  from {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-layout--with-sidebar .project-filters {
+    animation: none;
+  }
+}
