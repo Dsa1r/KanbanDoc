@@ -164,6 +164,7 @@ export default function DashboardPage() {
               updatedAt={project.updatedAt}
               boardUrl={project.boardUrl}
               isOwner={project.isOwner}
+              isQa={project.isQa}
               onEdit={() => setProjectToEdit(project)}
               onDelete={() => setProjectToDelete(project)}
             />

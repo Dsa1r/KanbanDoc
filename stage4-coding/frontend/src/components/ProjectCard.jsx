@@ -1,7 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRightIcon, EditIcon, FolderIcon, MoreIcon, TrashIcon } from './Icons.jsx';
+import { getProjectStatus } from '../utils/projectFilters.js';
 import './ProjectCard.css';
+
+const STATUS_LABELS = {
+  'in-progress': 'In progress',
+  completed: 'Completed',
+  'not-started': 'Not started',
+};
 
 function ProjectCard({
   title,
@@ -11,6 +18,7 @@ function ProjectCard({
   updatedAt,
   boardUrl,
   isOwner,
+  isQa,
   onEdit,
   onDelete,
 }) {
@@ -21,8 +29,10 @@ function ProjectCard({
     ? Math.round((completedTasks / totalTasks) * 100)
     : 0;
   const hasActions = isOwner && (onEdit || onDelete);
+  const status = getProjectStatus({ completedTasks, totalTasks });
+  const statusLabel = STATUS_LABELS[status];
+  const role = isOwner ? 'Owner' : isQa ? 'QA' : 'Member';
 
-  // Close the menu when clicking outside it or pressing Escape
   useEffect(() => {
     if (!isMenuOpen) return undefined;
 
@@ -55,47 +65,56 @@ function ProjectCard({
           <FolderIcon />
         </span>
 
-        {hasActions && (
-          <div className="project-card__menu-wrap" ref={menuRef}>
-            <button
-              type="button"
-              className="project-card__menu"
-              aria-label={`More options for ${title}`}
-              aria-haspopup="menu"
-              aria-expanded={isMenuOpen}
-              onClick={() => setIsMenuOpen((open) => !open)}
-            >
-              <MoreIcon />
-            </button>
-
-            {isMenuOpen && (
-              <div className="project-card__dropdown" role="menu">
-                {onEdit && (
-                  <button
-                    type="button"
-                    role="menuitem"
-                    className="project-card__dropdown-item"
-                    onClick={() => runAction(onEdit)}
-                  >
-                    <EditIcon width={16} height={16} />
-                    Edit project
-                  </button>
-                )}
-                {onDelete && (
-                  <button
-                    type="button"
-                    role="menuitem"
-                    className="project-card__dropdown-item project-card__dropdown-item--danger"
-                    onClick={() => runAction(onDelete)}
-                  >
-                    <TrashIcon width={16} height={16} />
-                    Delete project
-                  </button>
-                )}
-              </div>
-            )}
+        <div className="project-card__top-right">
+          <div className="project-card__badges">
+            <span className={`project-card__badge project-card__badge--${status}`}>
+              {statusLabel}
+            </span>
+            <span className="project-card__badge project-card__badge--role">{role}</span>
           </div>
-        )}
+
+          {hasActions && (
+            <div className="project-card__menu-wrap" ref={menuRef}>
+              <button
+                type="button"
+                className="project-card__menu"
+                aria-label={`More options for ${title}`}
+                aria-haspopup="menu"
+                aria-expanded={isMenuOpen}
+                onClick={() => setIsMenuOpen((open) => !open)}
+              >
+                <MoreIcon />
+              </button>
+
+              {isMenuOpen && (
+                <div className="project-card__dropdown" role="menu">
+                  {onEdit && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      className="project-card__dropdown-item"
+                      onClick={() => runAction(onEdit)}
+                    >
+                      <EditIcon width={16} height={16} />
+                      Edit project
+                    </button>
+                  )}
+                  {onDelete && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      className="project-card__dropdown-item project-card__dropdown-item--danger"
+                      onClick={() => runAction(onDelete)}
+                    >
+                      <TrashIcon width={16} height={16} />
+                      Delete project
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
       </div>
 
       <h3 className="project-card__title">

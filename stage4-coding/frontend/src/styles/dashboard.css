@@ -10,7 +10,7 @@
   --color-track: #ece4d6;
   --color-icon-bg: #efe6d6;
 
---font-heading: 'Newsreader', Georgia, serif;
+--font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
 --font-body: 'Inter', system-ui, sans-serif;
 
   min-height: 100vh;
@@ -50,41 +50,7 @@
   margin-bottom: 40px;
 }
 
-.dashboard__eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
 
-.dashboard__eyebrow::before {
-  content: '';
-  width: 36px;
-  height: 1px;
-  background: var(--color-accent);
-}
-
-.dashboard__title {
-  position: relative;
-  margin-top: 16px;
-  padding-bottom: 10px;
-  font-family: var(--font-heading);
-  font-size: 36px;
-  font-weight: 400;
-}
-
-.dashboard__title::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 40px;
-  height: 2px;
-  background: var(--color-accent);
-}
 
 .dashboard__subtitle {
   margin-top: 16px;
@@ -152,4 +118,26 @@
   .dashboard-layout--with-sidebar .dashboard {
     padding: 32px 20px 48px;
   }
+}
+
+.dashboard__eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.dashboard__eyebrow::before,
+.dashboard__title::after {
+  display: none;
+}
+
+.dashboard__title {
+  margin-top: 8px;
+  padding-bottom: 0;
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }

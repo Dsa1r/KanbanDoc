@@ -37,6 +37,7 @@ def _to_api_project(p):
         # the dashboard card and the "after creating" redirect both open this page
         "board_url": f"/projects/{p['id']}/board",
         "is_owner": bool(p.get('is_owner')),
+        "is_qa": bool(p.get('is_qa')),
         "progress": {
             "done": done,
             "total": total,

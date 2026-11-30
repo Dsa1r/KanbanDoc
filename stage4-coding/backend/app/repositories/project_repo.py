@@ -4,12 +4,13 @@ from app import extensions as ext
 
 def get_user_projects_with_tasks(user_id):
     memberships = (ext.admin_client.table('team_members')
-                   .select('team_id, is_owner')
+                   .select('team_id, is_owner, is_qa')
                    .eq('user_id', user_id)
                    .execute().data)
 
     # team_id -> is this user the owner of that team's project?
     owner_by_team = {m['team_id']: bool(m.get('is_owner')) for m in memberships}
+    qa_by_team = {m['team_id']: bool(m.get('is_qa')) for m in memberships}
     if not owner_by_team:
         return []
 
@@ -21,7 +22,7 @@ def get_user_projects_with_tasks(user_id):
 
     for project in projects:
         project['is_owner'] = owner_by_team.get(project['team_id'], False)
-
+        project['is_qa'] = qa_by_team.get(project['team_id'], False)
     return projects
 
 def get_team_members(team_id):

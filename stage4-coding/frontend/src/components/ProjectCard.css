@@ -171,3 +171,46 @@
   color: #fff;
   background: var(--color-primary);
 }
+
+.project-card__top-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.project-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.project-card__badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.project-card__badge--in-progress {
+  background: #fbe4e1;
+  color: #a93226;
+}
+
+.project-card__badge--completed {
+  background: #e1efe8;
+  color: #2f6b55;
+}
+
+.project-card__badge--not-started {
+  background: #efebe3;
+  color: #6b6f68;
+}
+
+.project-card__badge--role {
+  background: #f3eee4;
+  color: #6b6f68;
+  font-weight: 500;
+}

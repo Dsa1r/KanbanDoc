@@ -32,6 +32,7 @@ function toProject(apiProject) {
     totalTasks: apiProject.progress?.total ?? 0,
     boardUrl: apiProject.board_url ?? (projectId ? `/projects/${projectId}/board` : undefined),
     isOwner: Boolean(apiProject.is_owner),
+    isQa: Boolean(apiProject.is_qa),
     updatedAt: formatRelativeTime(apiProject.updated_at ?? apiProject.created_at),
     updatedAtDate: apiProject.updated_at ?? apiProject.created_at ?? null,
   };
