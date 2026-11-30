@@ -31,6 +31,7 @@ export default function DashboardPage() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [daysFilter, setDaysFilter] = useState('any');
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [filtersClosing, setFiltersClosing] = useState(false);
   const hasProjects = projects.length > 0;
 
   const statusCounts = useMemo(() => countByStatus(projects), [projects]);
@@ -67,6 +68,21 @@ export default function DashboardPage() {
     setQuery('');
     setStatusFilter('all');
     setDaysFilter('any');
+  }
+
+  function toggleFilters() {
+    if (filtersClosing) return;
+
+    if (filtersOpen) {
+      setFiltersClosing(true);
+      setTimeout(() => {
+        setFiltersOpen(false);
+        setFiltersClosing(false);
+      }, 250);
+      return;
+    }
+
+    setFiltersOpen(true);
   }
 
   function openModal() {
@@ -182,7 +198,7 @@ export default function DashboardPage() {
 
   return (
     <div className="dashboard-page">
-      <div className={`dashboard-layout ${showSidebar ? 'dashboard-layout--with-sidebar' : ''}`}>
+    <div className={`dashboard-layout ${showSidebar ? 'dashboard-layout--with-sidebar' : ''} ${filtersClosing ? 'dashboard-layout--closing' : ''}`}>
       {showSidebar && (
         <ProjectFilters
           query={query}
@@ -212,9 +228,9 @@ export default function DashboardPage() {
             <div className="dashboard__actions">
               <button
                 type="button"
-                className={`dashboard__filters-btn ${filtersOpen ? 'dashboard__filters-btn--open' : ''}`}
-                aria-expanded={filtersOpen}
-                onClick={() => setFiltersOpen((open) => !open)}
+                className={`dashboard__filters-btn ${filtersOpen && !filtersClosing ? 'dashboard__filters-btn--open' : ''}`}
+                aria-expanded={filtersOpen && !filtersClosing}
+                onClick={toggleFilters}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                   strokeWidth="2" strokeLinecap="round" aria-hidden="true">

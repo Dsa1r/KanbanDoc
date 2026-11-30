@@ -188,6 +188,10 @@
   animation: filters-slide-in 0.3s ease-out;
 }
 
+.dashboard-layout--closing .project-filters {
+  animation: filters-slide-out 0.25s ease-in forwards;
+}
+
 @keyframes filters-slide-in {
   from {
     transform: translateX(-24px);
@@ -200,8 +204,21 @@
   }
 }
 
+@keyframes filters-slide-out {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .dashboard-layout--with-sidebar .project-filters {
+  .dashboard-layout--with-sidebar .project-filters,
+  .dashboard-layout--closing .project-filters {
     animation: none;
   }
 }
