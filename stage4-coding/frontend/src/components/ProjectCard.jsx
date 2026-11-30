@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRightIcon, EditIcon, FolderIcon, MoreIcon, TrashIcon } from './Icons.jsx';
+import { ArrowRightIcon, EditIcon, MoreIcon, TrashIcon } from './Icons.jsx';
 import { getProjectStatus } from '../utils/projectFilters.js';
 import './ProjectCard.css';
 
@@ -61,10 +61,6 @@ function ProjectCard({
   return (
     <article className="project-card">
       <div className="project-card__top">
-        <span className="project-card__icon">
-          <FolderIcon />
-        </span>
-
         <div className="project-card__top-right">
           <div className="project-card__badges">
             <span className={`project-card__badge project-card__badge--${status}`}>
