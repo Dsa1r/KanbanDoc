@@ -12,7 +12,6 @@ const SUGGESTIONS_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('S
 
 const RESOURCES = [
   { label: 'Getting started', to: '/getting-started'},
-  { label: 'How it works', to: '' },
   { label: "What's new", to: '' },
 ];
 
