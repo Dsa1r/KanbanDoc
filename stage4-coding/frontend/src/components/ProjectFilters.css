@@ -120,6 +120,10 @@ legend.project-filters__label {
   background: #f5efe4;;
 }
 
+.project-filters__option + .project-filters__option {
+  border-top: 1px solid #f1ebe0;
+}
+
 .project-filters__option--active {
   font-weight: 600;
   color: var(--color-text);
