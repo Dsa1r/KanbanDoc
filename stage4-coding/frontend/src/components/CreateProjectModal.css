@@ -42,13 +42,14 @@
   position: relative;
   padding-bottom: 0;
   font-family: var(--font-heading);
-  font-size: 28px;
-  font-weight: 400;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 
 .project-modal__subtitle {
-  margin-top: 12px;
+  margin-top: 14px;
   font-size: 14px;
   color: var(--color-text-muted);
 }
