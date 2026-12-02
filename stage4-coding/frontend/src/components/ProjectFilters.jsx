@@ -11,7 +11,7 @@ function OptionGroup({ legend, name, options, value, onChange, counts, disabled 
         <label
           key={option.value}
           className={`project-filters__option ${
-            value === option.value ? 'project-filters__option--active' : ''
+             value === option.value && value !== 'all' && value !== 'any' ? 'project-filters__option--active' : ''
           }`}
         >
           <input
