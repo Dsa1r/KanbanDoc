@@ -150,7 +150,7 @@ export default function Footer() {
             </span>
             <span className="site-footer__name">DevCompass</span>
           </Link>
-          <p className="site-footer__built">Built by DevCompass team.</p>
+          <p className="site-footer__built">DevCompass helps junior developers organize their projects, manage tasks, and track their progress — all in one simple workspace.</p>
         </div>
 
         <nav className="site-footer__column" aria-label="Resources">
