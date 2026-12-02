@@ -723,3 +723,8 @@
   text-decoration: line-through;
   opacity: 0.5;
 }
+.drawer__section > label.drawer__label {
+  display: block;
+  margin-bottom: 12px;
+  padding-bottom: 0;
+}
