@@ -25,6 +25,14 @@
   color: var(--color-text-muted);
 }
 
+legend.project-filters__label {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 4px;
+  background: #f8e5e2;
+  color: #a93226;
+}
+
 /* Search */
 
 .project-filters__search {
