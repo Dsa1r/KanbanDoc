@@ -172,13 +172,41 @@ export default function KanbanPage() {
   }
 
   // Loading state
-  if (isLoading) {
-    return (
-      <p className="kanban-status">
-        Loading board…
-      </p>
-    );
-  }
+if (isLoading) {
+  return (
+    <div className="loading-container">
+      <div className="compass-loader">
+        <svg viewBox="0 0 100 100" className="compass-icon">
+          {/* Outer compass circle */}
+          <circle
+            cx="50"
+            cy="50"
+            r="43"
+            fill="none"
+            stroke="#E5E7EB"
+            strokeWidth="3"
+          />
+
+          {/* Compass directions */}
+          <text x="50" y="17" textAnchor="middle" className="compass-direction">N</text>
+          <text x="50" y="91" textAnchor="middle" className="compass-direction">S</text>
+          <text x="12" y="54" textAnchor="middle" className="compass-direction">W</text>
+          <text x="88" y="54" textAnchor="middle" className="compass-direction">E</text>
+
+          {/* Rotating needle */}
+          <g className="compass-needle">
+            <path d="M50 25 L59 50 L50 45 L41 50 Z" fill="#E04444" />
+            <path d="M50 75 L59 50 L50 55 L41 50 Z" fill="#9CA3AF" />
+          </g>
+
+          <circle cx="50" cy="50" r="4" fill="#374151" />
+        </svg>
+      </div>
+
+      <p className="loading-text">Loading board…</p>
+    </div>
+  );
+}
 
   // Project not found
   if (!project) {
