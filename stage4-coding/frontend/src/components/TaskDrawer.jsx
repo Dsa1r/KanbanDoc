@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+
+import { useEffect, useState } from 'react'
 import { CloseIcon } from './Icons.jsx'
 import { useTaskPhase } from '../hooks/useTaskPhase.js'
 
@@ -9,6 +10,8 @@ export default function TaskDrawer({
   onChangeStatus,
   loadPhase,
 }) {
+  const [checkedItems, setCheckedItems] = useState({})
+
   useEffect(() => {
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -17,6 +20,11 @@ export default function TaskDrawer({
       document.body.style.overflow = previousOverflow
     }
   }, [])
+
+  // Reset checklist when opening another task
+  useEffect(() => {
+    setCheckedItems({})
+  }, [task.id])
 
   const phaseQuery = useTaskPhase(
     task.id,
@@ -28,14 +36,25 @@ export default function TaskDrawer({
   const isLoadingPhase = Boolean(loadPhase) && phaseQuery.isLoading
   const phaseError = phaseQuery.error?.message || ''
 
+  function toggleChecklist(index) {
+    setCheckedItems((prev) => ({
+      ...prev,
+      [index]: !prev[index],
+    }))
+  }
+
   function handleKeyDown(event) {
     if (event.key === 'Escape') {
-      onClose();
+      onClose()
     }
   }
 
   return (
-    <div className="drawer-overlay" onClick={onClose} onKeyDown={handleKeyDown}>
+    <div
+      className="drawer-overlay"
+      onClick={onClose}
+      onKeyDown={handleKeyDown}
+    >
       <aside
         className="drawer"
         role="dialog"
@@ -45,9 +64,14 @@ export default function TaskDrawer({
       >
         <header className="drawer__header">
           <div>
-            {task.note && <span className="drawer__badge">{task.note}</span>}
-            <h2 id="task-drawer-title" className="drawer__title">{task.title}</h2>
+            {task.note && (
+              <span className="drawer__badge">{task.note}</span>
+            )}
+            <h2 id="task-drawer-title" className="drawer__title">
+              {task.title}
+            </h2>
           </div>
+
           <button
             type="button"
             className="drawer__close"
@@ -61,15 +85,22 @@ export default function TaskDrawer({
 
         {onChangeStatus && columns && (
           <section className="drawer__section">
-            <label className="drawer__label" htmlFor="task-status">Status</label>
+            <label className="drawer__label" htmlFor="task-status">
+              Status
+            </label>
+
             <select
               id="task-status"
               className="drawer__select"
               value={task.status}
-              onChange={(event) => onChangeStatus(task.id, event.target.value)}
+              onChange={(event) =>
+                onChangeStatus(task.id, event.target.value)
+              }
             >
               {columns.map((column) => (
-                <option key={column.id} value={column.id}>{column.title}</option>
+                <option key={column.id} value={column.id}>
+                  {column.title}
+                </option>
               ))}
             </select>
           </section>
@@ -77,25 +108,47 @@ export default function TaskDrawer({
 
         <section className="drawer__section">
           <h3 className="drawer__label">Task description</h3>
-          {isLoadingPhase && <p className="drawer__text">Loading…</p>}
-          {phaseError && <p className="drawer__text" role="alert">{phaseError}</p>}
-          {content && <p className="drawer__text">{content.description || 'No description yet.'}</p>}
+
+          {isLoadingPhase && (
+            <p className="drawer__text">Loading…</p>
+          )}
+
+          {phaseError && (
+            <p className="drawer__text" role="alert">
+              {phaseError}
+            </p>
+          )}
+
+          {content && (
+            <p className="drawer__text">
+              {content.description || 'No description yet.'}
+            </p>
+          )}
         </section>
 
         {content?.whyItMatters && (
           <section className="drawer__section">
             <h3 className="drawer__label">Why it matters</h3>
-            <p className="drawer__text">{content.whyItMatters}</p>
+            <p className="drawer__text">
+              {content.whyItMatters}
+            </p>
           </section>
         )}
 
         {content?.resources?.length > 0 && (
           <section className="drawer__section">
-            <h3 className="drawer__label">Reference links &amp; resources</h3>
+            <h3 className="drawer__label">
+              Reference links &amp; resources
+            </h3>
+
             <ul className="drawer__links">
               {content.resources.map((resource) => (
                 <li key={resource.url}>
-                  <a href={resource.url} target="_blank" rel="noreferrer">
+                  <a
+                    href={resource.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
                     {resource.label}
                   </a>
                 </li>
@@ -104,18 +157,37 @@ export default function TaskDrawer({
           </section>
         )}
 
-        {/* read-only on purpose: there is no backend endpoint yet that saves ticked items */}
         {content?.checklist?.length > 0 && (
           <section className="drawer__section">
             <h3 className="drawer__label">Checklist</h3>
-            <ul className="drawer__links">
+
+            <div className="drawer__checklist">
               {content.checklist.map((item, index) => (
-                <li key={index} className="drawer__text">{item.label}</li>
+                <label
+                  key={index}
+                  className="drawer__checklist-item"
+                >
+                  <input
+                    type="checkbox"
+                    checked={Boolean(checkedItems[index])}
+                    onChange={() => toggleChecklist(index)}
+                  />
+
+                  <span
+                    className={
+                      checkedItems[index]
+                        ? 'drawer__checklist-text is-completed'
+                        : 'drawer__checklist-text'
+                    }
+                  >
+                    {item.label}
+                  </span>
+                </label>
               ))}
-            </ul>
+            </div>
           </section>
         )}
       </aside>
     </div>
-  );
+  )
 }
