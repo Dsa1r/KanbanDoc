@@ -11,7 +11,7 @@ const LINKEDIN_URL = '';
 const SUGGESTIONS_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Suggestion / Complaint')}`;
 
 const RESOURCES = [
-  { label: 'Getting started', to: '' },
+  { label: 'Getting started', to: '/getting-started'},
   { label: 'How it works', to: '' },
   { label: "What's new", to: '' },
 ];

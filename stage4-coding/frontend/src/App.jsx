@@ -8,12 +8,14 @@ import KanbanPage from './pages/KanbanPage.jsx'
 import SettingsPage from './pages/SettingsPage.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import SiteLayout from './components/SiteLayout.jsx'
+import GettingStartedPage from './pages/GettingStartedPage.jsx'
 
 export default function App() {
   return (
     <Routes>
       <Route element={<SiteLayout />}>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/getting-started" element={<GettingStartedPage />} />
         <Route path="/auth" element={<AuthPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/roadmap" element={<LearningPathPage />} />
