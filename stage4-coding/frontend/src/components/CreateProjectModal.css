@@ -48,12 +48,6 @@
 }
 
 
-.project-modal__subtitle {
-  margin-top: 14px;
-  font-size: 14px;
-  color: var(--color-text-muted);
-}
-
 .project-modal__close {
   flex-shrink: 0;
   display: grid;

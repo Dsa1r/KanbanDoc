@@ -251,9 +251,6 @@ function EditProjectModal({ projectId, onClose, onSave }) {
           <header className="project-modal__header">
             <div>
               <h2 id="edit-project-title" className="project-modal__title">Edit project</h2>
-              <p className="project-modal__subtitle">
-                Update the details and manage who can work on it.
-              </p>
             </div>
             <button
               type="button"
