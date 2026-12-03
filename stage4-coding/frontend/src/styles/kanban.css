@@ -44,8 +44,8 @@
 
 .board-header {
   padding: 40px 48px 32px;
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  background: #f8ece8;
+  border-bottom: 1px solid #efd9d3;
 }
 
 .board-header__brand {
