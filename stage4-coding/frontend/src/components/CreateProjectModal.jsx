@@ -147,9 +147,6 @@ function CreateProjectModal({ onClose, onSubmit }) {
               <h2 id="create-project-title" className="project-modal__title">
                 Generate a new project
               </h2>
-              <p className="project-modal__subtitle">
-                Name your workspace and choose a starting point.
-              </p>
             </div>
             <button
               type="button"
