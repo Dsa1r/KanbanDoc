@@ -39,11 +39,11 @@ export default function KanbanColumn({
       <header className="kanban-column__header">
         <div className="kanban-column__heading">
           <h2 id={titleId} className="kanban-column__title">{column.title}</h2>
+          <span className="kanban-column__count">
+            {tasks.length} {tasks.length === 1 ? 'task' : 'tasks'}
+          </span>
           <p className="kanban-column__subtitle" lang="ja">{column.subtitle}</p>
         </div>
-        <span className="kanban-column__count" aria-label={`${tasks.length} tasks`}>
-          {tasks.length}
-        </span>
       </header>
 
       {onAddTask && (
