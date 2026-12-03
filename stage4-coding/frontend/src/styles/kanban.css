@@ -222,6 +222,13 @@
   padding-bottom: 8px;
 }
 
+.kanban-column {
+  padding: 16px;
+  background: #f8f4ec;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
 .kanban-column__header {
   display: flex;
   align-items: flex-start;
