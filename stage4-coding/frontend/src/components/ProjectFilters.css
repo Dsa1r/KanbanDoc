@@ -117,7 +117,7 @@ legend.project-filters__label {
 
 .project-filters__option:hover {
   color: var(--color-text);
-  background: #f5efe4;;
+    background: #f7f2e9;
 }
 
 .project-filters__option + .project-filters__option {
