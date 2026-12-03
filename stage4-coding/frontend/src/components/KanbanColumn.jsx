@@ -37,10 +37,6 @@ export default function KanbanColumn({
       onDrop={onMoveTask ? handleDrop : undefined}
     >
       <header className="kanban-column__header">
-        <span
-          className={`kanban-column__dot kanban-column__dot--${column.color}`}
-          aria-hidden="true"
-        />
         <div className="kanban-column__heading">
           <h2 id={titleId} className="kanban-column__title">{column.title}</h2>
           <p className="kanban-column__subtitle" lang="ja">{column.subtitle}</p>
