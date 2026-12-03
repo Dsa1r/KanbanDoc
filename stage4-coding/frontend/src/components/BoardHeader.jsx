@@ -59,7 +59,6 @@ export default function BoardHeader({
         </div>
 
         <div className="board-header__filters" role="group" aria-label="Quick filters">
-          <span className="board-header__filters-label">Quick filters</span>
           {stages.map((stage) => {
             const isActive = activeStages.includes(stage.id);
 
