@@ -61,6 +61,33 @@
   color: #2f7a6b;
 }
 
+.edit-members__roles {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.edit-members__role {
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.edit-members__role:hover {
+  border-color: var(--color-text-muted);
+}
+
+.edit-members__role--active {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-surface);
+}
+
 .edit-members__remove {
   flex-shrink: 0;
   display: grid;
