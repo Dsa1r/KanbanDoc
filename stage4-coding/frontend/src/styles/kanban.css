@@ -1,3 +1,7 @@
+/* =========================================
+   Global Theme
+========================================= */
+
 .kanban-page {
   --color-bg: #faf7f1;
   --color-surface: #fffdf8;
@@ -40,10 +44,12 @@
   outline-offset: 2px;
 }
 
-/* ---------- Header ---------- */
+/* =========================================
+   Header
+========================================= */
 
 .board-header {
-  padding: 40px 48px 32px;
+  padding: 28px 48px 32px;
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
 }
@@ -71,12 +77,25 @@
   text-transform: uppercase;
 }
 
+.board-header__back {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.board-header__back:hover {
+  text-decoration: underline;
+}
+
 .board-header__title {
-  margin-top: 24px;
+  margin-top: 0;
   font-family: var(--font-heading);
-  font-size: 40px;
+  font-size: clamp(28px, 3vw, 40px);
   font-weight: 500;
   line-height: 1.1;
+  overflow-wrap: anywhere;
 }
 
 .board-header__description {
@@ -85,13 +104,77 @@
   color: var(--color-text-muted);
 }
 
+/* =========================================
+   Header Layout
+   Identity | Journey | Action Cards
+========================================= */
+
+.board-header__top {
+  display: grid;
+  grid-template-columns:
+    minmax(190px, 0.85fr)
+    minmax(0, 1.5fr)
+    max-content;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.board-header__top > * {
+  min-width: 0;
+}
+
+.board-header__identity {
+  min-width: 0;
+}
+
+/* =========================================
+   AI and Add Tasks Cards
+========================================= */
+
+/* Keep the action cards in their own grid column */
+
+.board-header .board-header__options {
+  position: static;
+  inset: auto;
+
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 12px;
+
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  align-self: center;
+}
+
+/* Preserve the existing card appearance */
+
+.board-header .header-option {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Keep card text centered */
+
+.board-header .header-option > span:last-child {
+  width: 100%;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* =========================================
+   Overall Progress
+========================================= */
+
 .board-header__bottom {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 24px;
-  margin-top: 32px;
+  margin-top: 14px;
 }
 
 .board-header__progress {
@@ -119,6 +202,271 @@
   transition: width 0.4s ease;
 }
 
+/* =========================================
+   Development Journey
+========================================= */
+
+.board-header .stage-route {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Journey title above the route */
+
+.stage-route__heading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 3px;
+}
+
+.stage-route__title {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Hide unnecessary journey elements */
+
+.stage-route__description,
+.stage-route__live {
+  display: none;
+}
+
+/* Instruction above the route, aligned to the left */
+
+.stage-route__hint {
+  position: static;
+  display: block;
+  margin: 0 0 5px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+/* Route background */
+
+.stage-route__canvas {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: 120px;
+  margin: 0;
+  padding: 0;
+
+  background: var(--color-track);
+  border: none;
+  border-radius: 5px;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.stage-route__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* =========================================
+   Road
+========================================= */
+
+.stage-route__track {
+  fill: none;
+  stroke: #c9c5bd;
+  stroke-width: 15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stage-route__completed {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-dasharray 0.6s ease;
+}
+
+.stage-route__markings {
+  fill: none;
+  stroke: #fffdf8;
+  stroke-width: 2;
+  stroke-dasharray: 13 13;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+/* =========================================
+   Trees
+========================================= */
+
+.stage-route__trees {
+  pointer-events: none;
+}
+
+.stage-route__trees .tree-trunk {
+  fill: none;
+  stroke: #74684f;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.stage-route__trees .tree-leaves {
+  fill: #a8b58a;
+}
+
+.stage-route__trees .tree-detail {
+  fill: none;
+  stroke: #81936b;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+/* =========================================
+   Moving Stage Markers
+========================================= */
+
+.stage-runner {
+  position: absolute;
+  z-index: 5;
+
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  transform: translate(-50%, -50%);
+  border: 3px solid var(--color-surface);
+  border-radius: 50%;
+
+  background: var(--color-primary);
+  color: white;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  box-shadow: 0 2px 8px rgba(43, 58, 51, 0.18);
+
+  transition:
+    left 0.6s ease,
+    top 0.6s ease;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   Building Stations
+========================================= */
+
+.stage-station {
+  position: absolute;
+  z-index: 6;
+
+  display: grid;
+  place-items: center;
+
+  width: 66px;
+  height: 82px;
+  min-width: 66px;
+  min-height: 82px;
+
+  padding: 0;
+  border: none;
+  border-radius: 0;
+
+  background: transparent;
+  box-shadow: none;
+
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.stage-station__building {
+  display: block;
+  width: 62px;
+  height: 78px;
+
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
+}
+
+.stage-station:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.stage-station:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* Highlight the selected station */
+
+.stage-station--active .stage-station__building {
+  filter:
+    drop-shadow(0 0 3px var(--color-primary))
+    drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2));
+}
+
+/* =========================================
+   Stage Labels
+========================================= */
+
+.stage-station__label {
+  position: absolute;
+  z-index: 8;
+
+  bottom: calc(100% + 5px);
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  min-width: 76px;
+  padding: 4px 8px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+
+  background: transparent;
+  color: var(--color-text);
+
+  border: none;
+  border-radius: 6px;
+  box-shadow: none;
+
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.stage-station__label strong {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.stage-station__label span {
+  font-size: 9px;
+  color: var(--color-text-muted);
+}
+
+/* =========================================
+   Stage Filters
+========================================= */
+
 .board-header__filters {
   display: flex;
   flex-wrap: wrap;
@@ -126,15 +474,19 @@
   gap: 8px;
 }
 
-
 .filter-chip {
   padding: 9px 14px;
+
   background: transparent;
   border: 1px solid var(--color-text);
   border-radius: 3px;
+
   font-size: 13px;
   color: var(--color-text);
-  transition: background-color 0.2s, color 0.2s;
+
+  transition:
+    background-color 0.2s,
+    color 0.2s;
 }
 
 .filter-chip:hover {
@@ -147,13 +499,17 @@
   color: #fff;
 }
 
-/* ---------- Main ---------- */
+/* =========================================
+   Main Kanban Area
+========================================= */
 
 .kanban {
   padding: 40px 48px 64px;
 }
 
-/* ---------- Next up ---------- */
+/* =========================================
+   Next Up Banner
+========================================= */
 
 .next-up {
   display: flex;
@@ -161,8 +517,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+
   margin-bottom: 40px;
   padding: 24px 24px 24px 28px;
+
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-left: 4px solid var(--color-dark-green);
@@ -193,11 +551,15 @@
 
 .next-up__button {
   padding: 11px 20px;
+
   background: var(--color-primary);
   color: #fff;
+
   border: none;
   border-radius: 4px;
+
   font-size: 14px;
+
   transition: background-color 0.2s;
 }
 
@@ -205,18 +567,22 @@
   background: var(--color-primary-hover);
 }
 
-/* ---------- Columns ---------- */
+/* =========================================
+   Kanban Columns
+========================================= */
 
 .kanban__columns {
   display: grid;
   grid-template-columns: repeat(4, minmax(240px, 1fr));
   gap: 24px;
+
   overflow-x: auto;
   padding-bottom: 8px;
 }
 
 .kanban-column {
   padding: 16px;
+
   background: #f3eee4;
   border: 1px solid var(--color-border);
   border-radius: 10px;
@@ -226,11 +592,12 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
+
   margin-bottom: 16px;
   padding-bottom: 16px;
+
   border-bottom: 1px solid var(--color-border);
 }
-
 
 .kanban-column__title {
   font-family: var(--font-heading);
@@ -259,27 +626,40 @@
 
 .kanban-column__empty {
   padding: 24px;
+
   text-align: center;
   font-size: 13px;
   color: var(--color-text-muted);
+
   border: 1px dashed var(--color-border);
   border-radius: 4px;
 }
 
-/* ---------- Task card ---------- */
+/* =========================================
+   Task Cards
+========================================= */
 
 .task-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+
   width: 100%;
   padding: 16px;
+
   text-align: left;
+
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 4px;
+
   color: var(--color-text);
-  transition: box-shadow 0.2s, transform 0.2s, background-color 0.2s, border-color 0.2s;
+
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s,
+    background-color 0.2s,
+    border-color 0.2s;
 }
 
 .task-card:hover {
@@ -303,9 +683,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   width: 100%;
   margin-top: 16px;
   padding-top: 14px;
+
   border-top: 1px solid var(--color-border);
 }
 
@@ -323,13 +705,17 @@
   color: var(--color-primary);
 }
 
-/* ---------- Stage tag ---------- */
+/* =========================================
+   Stage Tags
+========================================= */
 
 .stage-tag {
   display: inline-block;
   padding: 4px 8px;
+
   border: 1px solid;
   border-radius: 4px;
+
   font-size: 12px;
   line-height: 1;
 }
@@ -352,25 +738,33 @@
   color: #2f7a6b;
 }
 
-/* ---------- Task drawer ---------- */
+/* =========================================
+   Task Drawer
+========================================= */
 
 .drawer-overlay {
   position: fixed;
   inset: 0;
   z-index: 100;
+
   display: flex;
   justify-content: flex-end;
+
   background: rgba(43, 58, 51, 0.25);
   backdrop-filter: blur(3px);
+
   animation: drawer-fade 0.2s ease;
 }
 
 .drawer {
   width: min(420px, 100%);
   height: 100%;
+
   overflow-y: auto;
+
   background: var(--color-surface);
   box-shadow: -12px 0 40px rgba(0, 0, 0, 0.12);
+
   animation: drawer-slide 0.25s ease;
 }
 
@@ -379,7 +773,9 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
+
   padding: 32px 32px 28px;
+
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -387,9 +783,11 @@
   display: inline-block;
   margin-bottom: 16px;
   padding: 5px 9px;
+
   background: #ecebf3;
   border: 1px solid #d9d6e6;
   border-radius: 4px;
+
   font-size: 12px;
   color: #5d5a7a;
 }
@@ -403,13 +801,17 @@
 
 .drawer__close {
   flex-shrink: 0;
+
   display: grid;
   place-items: center;
+
   width: 38px;
   height: 38px;
+
   background: none;
   border: 1px solid var(--color-text);
   border-radius: 6px;
+
   color: var(--color-text);
 }
 
@@ -428,13 +830,21 @@
 
 .drawer__label {
   position: relative;
+
   margin-bottom: 16px;
   padding-bottom: 12px;
+
   font-family: var(--font-body);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.drawer__section > label.drawer__label {
+  display: block;
+  margin-bottom: 12px;
+  padding-bottom: 0;
 }
 
 .drawer__text {
@@ -447,14 +857,17 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+
   margin: 0;
   padding: 0;
+
   list-style: none;
 }
 
 .drawer__links a {
   font-size: 14px;
   color: var(--color-text);
+
   text-decoration: underline;
   text-decoration-color: var(--color-accent);
   text-underline-offset: 3px;
@@ -464,38 +877,68 @@
   color: var(--color-primary);
 }
 
-@keyframes drawer-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+/* =========================================
+   Drawer Checklist
+========================================= */
+
+.drawer__checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-@keyframes drawer-slide {
-  from { transform: translateX(100%); }
-  to { transform: translateX(0); }
+.drawer__checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  cursor: pointer;
+
+  font-size: 14px;
+  line-height: 1.6;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .drawer-overlay,
-  .drawer {
-    animation: none;
-  }
+.drawer__checklist-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+
+  margin-top: 3px;
+  flex-shrink: 0;
+
+  accent-color: var(--color-primary);
+  cursor: pointer;
 }
 
-/* ---------- Small screens ---------- */
-
-@media (max-width: 720px) {
-  .board-header,
-  .kanban {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
-  .board-header__title {
-    font-size: 32px;
-  }
+.drawer__checklist-text {
+  color: var(--color-text-muted);
+  transition: opacity 0.2s ease;
 }
 
-/* ---- live board: dragging, status select, messages ---- */
+.drawer__checklist-text.is-completed {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+/* =========================================
+   Drawer Select
+========================================= */
+
+.drawer__select {
+  width: 100%;
+  padding: 10px 12px;
+
+  font: inherit;
+  color: var(--color-text);
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+/* =========================================
+   Drag and Drop
+========================================= */
+
 .kanban-column--over {
   outline: 2px dashed var(--color-dark-green);
   outline-offset: -4px;
@@ -509,27 +952,9 @@
   cursor: grabbing;
 }
 
-.drawer__select {
-  width: 100%;
-  padding: 10px 12px;
-  font: inherit;
-  color: var(--color-text);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-}
-
-.board-header__back {
-  display: inline-block;
-  margin-bottom: 8px;
-  font-size: 13px;
-  color: var(--color-text-muted);
-  text-decoration: none;
-}
-
-.board-header__back:hover {
-  text-decoration: underline;
-}
+/* =========================================
+   Status Messages
+========================================= */
 
 .kanban-status {
   padding: 24px 32px;
@@ -539,37 +964,49 @@
 .kanban-status--error {
   margin: 0 0 16px;
   padding: 10px 14px;
+
   font-size: 14px;
   color: #8f1f19;
+
   background: #f6d5d3;
   border-radius: 6px;
 }
 
+/* =========================================
+   Modals
+========================================= */
+
 .kanban-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+
+  background: rgba(0, 0, 0, 0.5);
 }
 
 .kanban-modal {
-  background: white;
-  width: min(420px, 90%);
-  padding: 24px;
-  border-radius: 12px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+
+  width: min(420px, 90%);
+  padding: 24px;
+
+  background: white;
+  border-radius: 12px;
 }
 
 .kanban-modal input,
 .kanban-modal select {
   padding: 10px;
+
   border: 1px solid #ccc;
   border-radius: 6px;
+
   font: inherit;
 }
 
@@ -577,8 +1014,13 @@
   display: flex;
   justify-content: flex-end;
   gap: 10px;
+
   margin-top: 12px;
 }
+
+/* =========================================
+   Add Task Button
+========================================= */
 
 .kanban__add-task-btn {
   display: inline-flex;
@@ -586,6 +1028,7 @@
   justify-content: center;
 
   padding: 6px 11px;
+
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -593,6 +1036,7 @@
   background: rgba(245, 197, 66, 0.4);
   border: 1px solid rgba(245, 197, 66, 0.65);
   border-radius: 4px;
+
   color: #881c1c;
 
   cursor: pointer;
@@ -603,8 +1047,13 @@
   background: rgba(245, 197, 66, 0.55);
 }
 
+/* =========================================
+   Loading Animation
+========================================= */
+
 .loading-container {
   min-height: 70vh;
+
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -641,331 +1090,59 @@
 }
 
 @keyframes compass-rotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes compass-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
 }
 
-/* ---------- Task Checklist ---------- */
+/* =========================================
+   Drawer Animations
+========================================= */
 
-.drawer__checklist {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+@keyframes drawer-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
-.drawer__checklist-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  cursor: pointer;
-  font-size: 14px;
-  line-height: 1.6;
+@keyframes drawer-slide {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
 }
 
-.drawer__checklist-item input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
-  margin-top: 3px;
-  flex-shrink: 0;
-  accent-color: var(--color-primary);
-  cursor: pointer;
-}
+/* =========================================
+   Responsive Layout
+========================================= */
 
-.drawer__checklist-text {
-  color: var(--color-text-muted);
-  transition: opacity 0.2s ease;
-}
+/* Medium screens: place the journey on a separate row */
 
-.drawer__checklist-text.is-completed {
-  text-decoration: line-through;
-  opacity: 0.5;
-}
-
-.drawer__section > label.drawer__label {
-  display: block;
-  margin-bottom: 12px;
-  padding-bottom: 0;
-}
-
-/* =================================
-   Header Layout  (FIXED)
-   3 columns: identity | journey | action cards
-   The last column is sized by its content (max-content)
-   so the journey map can never run underneath the cards.
-================================= */
-
-.board-header__top {
-  display: grid;
-  grid-template-columns:
-    minmax(0, 0.9fr)
-    minmax(0, 1.6fr)
-    max-content;
-  align-items: center;
-  gap: 24px;
-}
-
-/* every grid child may shrink; nothing is allowed to push outside its column */
-.board-header__top > * {
-  min-width: 0;
-}
-
-.board-header__identity {
-  min-width: 0;
-}
-
-.board-header__identity .board-header__title {
-  overflow-wrap: anywhere;
-  font-size: clamp(28px, 3vw, 40px);
-}
-
-/* =================================
-   Development Journey
-================================= */
-
-.board-header .stage-route {
-  position: relative;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-}
-
-/* Title above the journey */
-
-.stage-route__heading {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  margin-bottom: 5px;
-}
-
-.stage-route__title {
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-/* Hide unnecessary elements */
-
-.stage-route__description,
-.stage-route__live {
-  display: none;
-}
-
-/* Instruction above the route, aligned left */
-
-.stage-route__hint {
-  position: absolute;
-  top: 23px;
-  left: 0;
-  z-index: 8;
-  margin: 0;
-  font-size: 10px;
-  font-weight: 500;
-  color: var(--color-text-muted);
-  text-align: left;
-}
-
-/* Route area */
-
-.stage-route__canvas {
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-  height: 120px;
-  margin-top: 0;
-  padding: 0;
-  background: var(--color-track);
-  border: none;
-  border-radius: 5px;
-  box-shadow: none;
-  overflow: visible;
-}
-
-.stage-route__svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-/* Road */
-
-.stage-route__track {
-  fill: none;
-  stroke: #c9c5bd;
-  stroke-width: 15;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.stage-route__completed {
-  fill: none;
-  stroke: var(--color-primary);
-  stroke-width: 15;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: stroke-dasharray 0.6s ease;
-}
-
-.stage-route__markings {
-  fill: none;
-  stroke: #fffdf8;
-  stroke-width: 2;
-  stroke-dasharray: 13 13;
-  stroke-linecap: round;
-}
-
-/* Trees */
-
-.stage-route__trees {
-  pointer-events: none;
-}
-
-.stage-route__trees .tree-trunk {
-  fill: none;
-  stroke: #74684f;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.stage-route__trees .tree-leaves {
-  fill: #a8b58a;
-}
-
-.stage-route__trees .tree-detail {
-  fill: none;
-  stroke: #81936b;
-  stroke-width: 1.3;
-  stroke-linecap: round;
-}
-
-/* Moving stage circles */
-
-.stage-runner {
-  position: absolute;
-  z-index: 5;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  transform: translate(-50%, -50%);
-  border: 3px solid var(--color-surface);
-  border-radius: 50%;
-  background: var(--color-primary);
-  color: white;
-  font-size: 14px;
-  font-weight: 700;
-  box-shadow: 0 2px 8px rgba(43, 58, 51, 0.18);
-  transition: left 0.6s ease, top 0.6s ease;
-  pointer-events: none;
-}
-
-/* Building stations */
-
-.stage-station {
-  position: absolute;
-  z-index: 6;
-  display: grid;
-  place-items: center;
-  width: 66px;
-  height: 82px;
-  min-width: 66px;
-  min-height: 82px;
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  transform: translate(-50%, -50%);
-  cursor: pointer;
-}
-
-.stage-station__building {
-  display: block;
-  width: 62px;
-  height: 78px;
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
-}
-
-.stage-station:hover {
-  transform: translate(-50%, -50%) scale(1.06);
-}
-
-.stage-station:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 4px;
-}
-
-.stage-station--active .stage-station__building {
-  filter:
-    drop-shadow(0 0 3px var(--color-primary))
-    drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2));
-}
-
-/* Stage labels */
-
-.stage-station__label {
-  position: absolute;
-  z-index: 8;
-  bottom: calc(100% + 5px);
-  left: 50%;
-  transform: translateX(-50%);
-  min-width: 76px;
-  padding: 4px 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  background: transparent;
-  color: var(--color-text);
-  border: none;
-  border-radius: 6px;
-  white-space: nowrap;
-  box-shadow: none;
-}
-
-.stage-station__label strong {
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.stage-station__label span {
-  font-size: 9px;
-  color: var(--color-text-muted);
-}
-
-/* Overall progress */
-
-.board-header__bottom {
-  display: flex;
-  align-items: flex-start;
-  margin-top: 14px;
-}
-
-.board-header__progress {
-  width: min(300px, 100%);
-}
-
-/* =================================
-   Responsive
-================================= */
-
-/* Medium screens: title + cards on row 1, journey full-width on row 2 */
 @media (max-width: 1280px) {
   .board-header__top {
     grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 20px;
   }
 
   .board-header__top > :nth-child(1) {
@@ -984,10 +1161,18 @@
   }
 }
 
-/* Small screens: everything stacked */
+/* Small screens: stack all header elements */
+
 @media (max-width: 760px) {
+  .board-header,
+  .kanban {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
   .board-header__top {
     grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
 
   .board-header__top > :nth-child(1),
@@ -996,7 +1181,23 @@
     grid-column: 1;
     grid-row: auto;
   }
+
+  .board-header .board-header__options {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .board-header__title {
+    font-size: 32px;
+  }
+
+  .board-header__bottom {
+    margin-top: 20px;
+  }
 }
+
+/* Mobile journey adjustments */
 
 @media (max-width: 600px) {
   .stage-route__canvas {
@@ -1030,15 +1231,32 @@
     font-size: 9px;
   }
 
+  .stage-station__label span {
+    font-size: 8px;
+  }
+
   .stage-route__hint {
     font-size: 9px;
   }
+
+  .kanban__columns {
+    grid-template-columns: repeat(4, minmax(240px, 1fr));
+  }
 }
 
+/* =========================================
+   Reduced Motion
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
+  .drawer-overlay,
+  .drawer,
   .stage-runner,
   .stage-route__completed,
-  .stage-station {
+  .stage-station,
+  .compass-icon,
+  .compass-needle {
+    animation: none;
     transition: none;
   }
 }
