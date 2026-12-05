@@ -310,9 +310,28 @@ export default function BoardHeader({
                   aria-label={`Filter ${info.name} tasks`}
                   title={`Filter ${info.name} tasks`}
                 >
-                  <span className="stage-station__flag">
-                    {isComplete ? '✓' : '⚑'}
-                  </span>
+                  <svg
+  className="stage-station__building"
+  viewBox="0 0 48 48"
+  aria-hidden="true"
+>
+  <path
+    d="M7 42V15L24 5L41 15V42H7Z"
+    fill="currentColor"
+  />
+  <path
+    d="M18 42V29H30V42"
+    fill="var(--color-surface)"
+  />
+  <path
+    d="M13 19H18V24H13ZM30 19H35V24H30Z"
+    fill="var(--color-surface)"
+  />
+  <path
+    d="M21 12H27V17H21Z"
+    fill="var(--color-surface)"
+  />
+</svg>
 
                   <span className="stage-station__label">
                     <strong>{info.name}</strong>
