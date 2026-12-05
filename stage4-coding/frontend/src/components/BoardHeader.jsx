@@ -36,41 +36,18 @@ function OfficeBuilding() {
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      {/* Office sign */}
-      <rect
-        x="17"
-        y="2"
-        width="46"
-        height="13"
-        fill="#f2d96b"
-        stroke="#30251f"
-        strokeWidth="1.5"
-      />
-
-      <text
-        x="40"
-        y="11"
-        textAnchor="middle"
-        fontSize="7"
-        fontWeight="bold"
-        fill="#30251f"
-      >
-        OFFICE
-      </text>
-
       {/* Roof */}
       <rect
         x="5"
         y="17"
         width="70"
         height="5"
-        rx="1"
         fill="#49372e"
         stroke="#211b18"
         strokeWidth="1.5"
       />
 
-      {/* Building body */}
+      {/* Building */}
       <rect
         x="9"
         y="22"
@@ -348,10 +325,11 @@ export default function BoardHeader({
 
                   {/* Stage information */}
                   <div
-                    className={[
-                      'stage-station__label',
-                      `stage-station__label--${stage.id}`,
-                    ].join(' ')}
+                    className={`stage-station__label stage-station__label--${stage.id}`}
+                    style={{
+                      left: `${(STAGE_INFO[stage.id].endX / 700) * 100}%`,
+                      top: `${((STAGE_INFO[stage.id].endY - 48) / 130) * 100}%`,
+                    }}
                   >
                     <strong>{stage.name}</strong>
 
