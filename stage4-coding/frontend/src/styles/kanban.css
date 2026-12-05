@@ -1175,3 +1175,17 @@
 .board-header .board-header__options .header-option .header-option__icon {
   height: 48px;
 }
+
+/* Reduce the gap between the journey map and option cards */
+
+.board-header__top {
+  grid-template-columns:
+    minmax(180px, 1fr)
+    minmax(0, 2fr)
+    232px;
+  gap: 16px;
+}
+
+.board-header__options {
+  justify-content: start;
+}
