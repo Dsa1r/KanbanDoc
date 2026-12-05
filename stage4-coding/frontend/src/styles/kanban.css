@@ -1260,3 +1260,47 @@
     transition: none;
   }
 }
+
+/* =================================
+   Equal Width: Journey and Actions
+================================= */
+
+@media (min-width: 1281px) {
+  .board-header__top {
+    grid-template-columns:
+      minmax(180px, 1fr)
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .board-header__options {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+  }
+
+  .board-header__options .header-option {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .board-header .stage-route {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* =================================
+   Selected Building
+================================= */
+
+.stage-station--active {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.stage-station--active .stage-station__building {
+  filter: none;
+}
