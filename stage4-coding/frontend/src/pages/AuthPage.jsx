@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 import ForgotPasswordModal from '../components/ForgotPasswordModal.jsx'
 import PasswordField from '../components/PasswordField.jsx'
+import AuthRoadmapBackdrop from '../components/AuthRoadmapBackdrop.jsx'
 import '../styles/auth.css'
 
 const EMPTY = { name: '', username: '', email: '', identifier: '', password: '', phone: '' }
@@ -74,6 +75,7 @@ export default function AuthPage() {
 
   return (
     <main className="auth-page">
+      <AuthRoadmapBackdrop />
       <div className="auth-shell">
         <section className="auth-panel">
           <div className="auth-panel__inner">

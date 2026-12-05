@@ -1,4 +1,6 @@
 .auth-page {
+  position: relative;
+  overflow: hidden;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -7,6 +9,8 @@
 }
 
 .auth-shell {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 540px;
   background: var(--panel);
@@ -302,4 +306,84 @@
 .auth-eye:focus-visible {
   outline: 2px solid var(--forest);
   outline-offset: -2px;
+}
+
+/* ---------- Roadmap behind the auth card ---------- */
+.auth-roadmap {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: auto;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.auth-roadmap__road,
+.auth-roadmap__dots {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.auth-roadmap__road {
+  stroke: url(#auth-road-fill);
+  stroke-width: 46;
+}
+
+.auth-roadmap__dots {
+  stroke: var(--secondary);
+  stroke-opacity: 0.35;
+  stroke-width: 2;
+  stroke-dasharray: 1 12;
+}
+
+.auth-roadmap__phase {
+  filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--secondary-deep) 10%, transparent));
+}
+
+.auth-roadmap__pill {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.auth-roadmap__node {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.auth-roadmap__num {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.auth-roadmap__label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  fill: var(--secondary);
+}
+
+.auth-roadmap__name {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  fill: var(--secondary-deep);
+}
+
+@media (max-width: 900px) {
+  .auth-roadmap__phase {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .auth-roadmap {
+    display: none;
+  }
 }
