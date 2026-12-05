@@ -1,23 +1,23 @@
-
 /* The two task option cards shown for Empty projects. */
 
 .board-header__options {
   position: static;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 110px));
+  justify-content: end;
+  gap: 12px;
   width: 100%;
   min-width: 0;
 }
 
 .header-option {
-  width: 100%;
+  width: 110px;
   min-width: 0;
-  height: 150px;
+  height: 120px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 12px;
+  padding: 10px;
   box-sizing: border-box;
   text-align: left;
   color: var(--color-text);
@@ -37,8 +37,8 @@
 .header-option__icon {
   display: grid;
   place-items: center;
-  height: 62px;
-  font-size: 26px;
+  height: 48px;
+  font-size: 24px;
   color: var(--color-text-muted);
   background: rgba(0, 0, 0, 0.08);
   border-radius: 3px;
@@ -46,22 +46,24 @@
 
 .header-option__text strong {
   display: block;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.25;
 }
 
 .header-option__text small {
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--color-text-muted);
 }
 
 @media (max-width: 480px) {
   .board-header__options {
+    justify-content: start;
     gap: 10px;
   }
 
   .header-option {
-    height: 130px;
+    width: 110px;
+    height: 120px;
   }
 }
