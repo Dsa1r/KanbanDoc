@@ -698,60 +698,61 @@
   margin-bottom: 12px;
   padding-bottom: 0;
 }
+
 /* =========================================
-   Compact Development Journey
+   Project Development Journey
 ========================================= */
 
-.board-header__bottom {
-  align-items: flex-start;
-}
-
 .stage-route {
-  width: min(100%, 700px);
-  flex: 1;
-  min-width: 0;
-  margin-left: auto;
+  width: 100%;
+  margin-top: 28px;
 }
 
 .stage-route__heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 5px;
+  gap: 12px;
+  margin-bottom: 4px;
 }
 
 .stage-route__title {
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 17px;
   font-weight: 700;
   color: var(--color-text);
+}
+
+.stage-route__description {
+  margin-top: 4px !important;
+  font-size: 12px;
+  color: var(--color-text-muted);
 }
 
 .stage-route__live {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 9px;
+  padding: 6px 11px;
+  background: #e4f1e7;
+  color: #356b47;
   border-radius: 20px;
-  background: rgba(47, 122, 107, 0.1);
-  color: var(--color-dark-green);
-  font-size: 10px;
+  font-size: 11px;
   white-space: nowrap;
 }
 
-.stage-route__live span {
-  width: 6px;
-  height: 6px;
+.stage-route__live-dot {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #2f9b67;
+  background: #32945a;
 }
-
-/* Road */
 
 .stage-route__canvas {
   position: relative;
   width: 100%;
-  height: 116px;
+  height: 155px;
+  margin-top: 5px;
 }
 
 .stage-route__svg {
@@ -761,6 +762,8 @@
   height: 100%;
   overflow: visible;
 }
+
+/* Road */
 
 .stage-route__track {
   fill: none;
@@ -785,80 +788,118 @@
   stroke-width: 2;
   stroke-dasharray: 13 13;
   stroke-linecap: round;
-  opacity: 0.9;
+  pointer-events: none;
 }
 
-/* Moving stage markers */
+/* Trees */
+
+.stage-route__trees {
+  pointer-events: none;
+}
+
+.stage-route__trees .tree-trunk {
+  fill: none;
+  stroke: #74684f;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.stage-route__trees .tree-leaves {
+  fill: #a8b58a;
+}
+
+.stage-route__trees .tree-detail {
+  fill: none;
+  stroke: #81936b;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+/* Finish flag */
+
+.stage-route__finish {
+  fill: none;
+  stroke: #55534d;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stage-route__finish path:nth-child(2) {
+  fill: #55534d;
+}
+
+/* Moving stage icons */
 
 .stage-runner {
   position: absolute;
-  z-index: 3;
-  width: 34px;
-  height: 34px;
+  z-index: 4;
   display: grid;
   place-items: center;
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%);
   border: 3px solid var(--color-surface);
   border-radius: 50%;
   background: var(--color-primary);
   color: white;
-  box-shadow: 0 3px 9px rgba(43, 58, 51, 0.2);
-  transform: translate(-50%, -50%);
-  transition: left 0.6s ease, top 0.6s ease;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(43, 58, 51, 0.2);
+  transition:
+    left 0.6s ease,
+    top 0.6s ease;
   pointer-events: none;
 }
 
-.stage-runner__icon {
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.stage-runner--complete {
-  background: var(--color-dark-green);
-}
-
-/* Fixed end stations */
+/* Fixed stage stations */
 
 .stage-station {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   align-items: center;
   gap: 3px;
   padding: 0;
-  border: 0;
+  border: none;
   background: transparent;
   color: var(--color-text);
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -100%);
+  cursor: pointer;
   transition: transform 0.2s ease;
 }
 
 .stage-station:hover {
-  transform: translate(-50%, -50%) scale(1.06);
+  transform: translate(-50%, -100%) scale(1.04);
 }
 
-.stage-station__pin {
+.stage-station:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.stage-station__flag {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  border: 2px solid var(--color-surface);
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: #8d8981;
+  background: #8c8b83;
   color: white;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
 }
 
-.stage-station--complete .stage-station__pin {
-  background: var(--color-dark-green);
-}
-
-.stage-station--active .stage-station__pin {
+.stage-station--active .stage-station__flag {
   background: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.15);
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+}
+
+.stage-station--complete .stage-station__flag {
+  background: var(--color-dark-green);
 }
 
 .stage-station__label {
@@ -866,12 +907,12 @@
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: 4px 8px;
-  min-width: 94px;
-  border: 1px solid var(--color-border);
-  border-radius: 20px;
+  min-width: 82px;
+  padding: 5px 9px;
   background: var(--color-surface);
-  box-shadow: 0 2px 6px rgba(43, 58, 51, 0.07);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  box-shadow: 0 2px 7px rgba(43, 58, 51, 0.08);
   white-space: nowrap;
 }
 
@@ -889,43 +930,52 @@
   border-color: var(--color-primary);
 }
 
-.stage-route__hint {
-  margin-top: 0;
-  font-size: 9px;
-  color: var(--color-text-muted);
-  text-align: right;
+/* Overall progress stays BELOW the journey */
+
+.board-header__bottom {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 8px;
+}
+
+.board-header__progress {
+  width: min(300px, 100%);
 }
 
 /* Responsive */
 
 @media (max-width: 900px) {
-  .board-header__bottom {
-    flex-direction: column;
-    align-items: stretch;
+  .stage-route {
+    margin-top: 24px;
   }
 
-  .stage-route {
-    width: 100%;
+  .stage-route__canvas {
+    height: 135px;
   }
 }
 
-@media (max-width: 520px) {
-  .stage-route__canvas {
-    height: 105px;
+@media (max-width: 600px) {
+  .stage-route__title {
+    font-size: 14px;
   }
 
-  .stage-runner {
-    width: 28px;
-    height: 28px;
-  }
-
-  .stage-runner__icon {
+  .stage-route__description {
     font-size: 10px;
   }
 
+  .stage-route__canvas {
+    height: 115px;
+  }
+
+  .stage-runner {
+    width: 25px;
+    height: 25px;
+    font-size: 9px;
+  }
+
   .stage-station__label {
-    min-width: 75px;
-    padding: 3px 5px;
+    min-width: 66px;
+    padding: 4px 5px;
   }
 
   .stage-station__label strong {
@@ -936,10 +986,24 @@
     font-size: 8px;
   }
 
-  .stage-station__pin {
-    width: 20px;
-    height: 20px;
-    font-size: 10px;
+  .stage-station__flag {
+    width: 17px;
+    height: 17px;
+    font-size: 9px;
+  }
+
+  .stage-route__live {
+    font-size: 9px;
+    padding: 4px 7px;
+  }
+
+  .stage-route__track,
+  .stage-route__completed {
+    stroke-width: 11;
+  }
+
+  .stage-route__markings {
+    stroke-width: 1.5;
   }
 }
 

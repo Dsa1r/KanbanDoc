@@ -94,7 +94,7 @@ export default function KanbanPage() {
   const showTaskOptions =
     Boolean(projectId) && !readOnly && templateId === 0;
 
-  // Overall progress: all project tasks
+  // Overall progress: ALL project tasks
   const doneCount = tasks.filter(
     (task) => task.status === 'done'
   ).length;
@@ -103,29 +103,27 @@ export default function KanbanPage() {
     ? Math.round((doneCount / tasks.length) * 100)
     : 0;
 
-  // Individual progress: tasks belonging to each stage
+  // Independent progress for each stage
   const stageProgress = Object.fromEntries(
     STAGES.map((stage) => {
       const stageTasks = tasks.filter(
         (task) => task.stage === stage.id
       );
 
-      const completedTasks = stageTasks.filter(
+      const completed = stageTasks.filter(
         (task) => task.status === 'done'
       ).length;
 
-      const percentage = stageTasks.length > 0
-        ? Math.round(
-            (completedTasks / stageTasks.length) * 100
-          )
-        : 0;
+      const total = stageTasks.length;
 
       return [
         stage.id,
         {
-          percentage,
-          completed: completedTasks,
-          total: stageTasks.length,
+          completed,
+          total,
+          percentage: total > 0
+            ? Math.round((completed / total) * 100)
+            : 0,
         },
       ];
     })
@@ -184,17 +182,14 @@ export default function KanbanPage() {
       );
     };
 
-    // Update UI immediately
     setStatus(newStatus);
     setError('');
 
-    // Mock board does not need an API request
     if (!projectId) return;
 
     try {
       await updateTaskStatus(taskId, newStatus);
     } catch (err) {
-      // Roll back if the API request fails
       setStatus(oldStatus);
       setError(err.message);
     }
@@ -316,6 +311,7 @@ export default function KanbanPage() {
           </p>
         )}
 
+        {/* Next Task */}
         {nextTask && (
           <NextUpBanner
             task={nextTask}
@@ -323,6 +319,7 @@ export default function KanbanPage() {
           />
         )}
 
+        {/* Kanban Columns */}
         <div className="kanban__columns">
           {BOARD_COLUMNS.map((column) => (
             <KanbanColumn
@@ -347,6 +344,7 @@ export default function KanbanPage() {
 
       </main>
 
+      {/* Manual: Add Task modal */}
       {showAddTask && (
         <AddTaskModal
           projectId={projectId}
@@ -357,6 +355,7 @@ export default function KanbanPage() {
         />
       )}
 
+      {/* AI Wizard */}
       {showAiWizard && (
         <AiWizardModal
           projectId={projectId}
@@ -365,6 +364,7 @@ export default function KanbanPage() {
         />
       )}
 
+      {/* Task Details Drawer */}
       {selectedTask && (
         <TaskDrawer
           task={selectedTask}
