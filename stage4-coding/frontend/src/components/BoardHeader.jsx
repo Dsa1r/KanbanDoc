@@ -299,15 +299,43 @@ export default function BoardHeader({
                 </g>
               ))}
 
-              {/* Red road sections */}
-              <path
-                d="M 10 85 C 85 25, 145 25, 220 65"
-                fill="none"
-                stroke="#c0392b"
-                strokeWidth="9"
-                strokeLinecap="round"
-                opacity="0.85"
-              />
+{/* Red road progress for each stage */}
+
+{/* Database progress */}
+<path
+  d="M 10 85 C 85 25, 145 25, 220 65"
+  fill="none"
+  stroke="#c0392b"
+  strokeWidth="9"
+  strokeLinecap="round"
+  pathLength="100"
+  strokeDasharray={`${stageProgress.find((stage) => stage.id === 'db')?.percentage ?? 0} 100`}
+  opacity="0.85"
+/>
+
+{/* Backend progress */}
+<path
+  d="M 220 65 S 365 105, 445 85"
+  fill="none"
+  stroke="#c0392b"
+  strokeWidth="9"
+  strokeLinecap="round"
+  pathLength="100"
+  strokeDasharray={`${stageProgress.find((stage) => stage.id === 'backend')?.percentage ?? 0} 100`}
+  opacity="0.85"
+/>
+
+            {/* Frontend progress */}
+            <path
+              d="M 445 85 S 590 25, 690 55"
+              fill="none"
+              stroke="#c0392b"
+              strokeWidth="9"
+              strokeLinecap="round"
+              pathLength="100"
+              strokeDasharray={`${stageProgress.find((stage) => stage.id === 'frontend')?.percentage ?? 0} 100`}
+              opacity="0.85"
+            />
             </svg>
 
             {/* Stage stations and moving markers */}
