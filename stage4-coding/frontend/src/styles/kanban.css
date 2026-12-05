@@ -1154,3 +1154,24 @@
     padding-right: 16px;
   }
 }
+/* Override task option card dimensions */
+
+.board-header .board-header__options {
+  display: grid;
+  grid-template-columns: repeat(2, 110px);
+  justify-content: end;
+  gap: 12px;
+  width: 100%;
+}
+
+.board-header .board-header__options .header-option {
+  width: 110px;
+  min-width: 110px;
+  height: 120px;
+  min-height: 120px;
+  padding: 10px;
+}
+
+.board-header .board-header__options .header-option .header-option__icon {
+  height: 48px;
+}
