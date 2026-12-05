@@ -14,7 +14,7 @@ export default function NextUpBanner({ task, onOpen }) {
       </div>
 
       <button type="button" className="next-up__button" onClick={() => onOpen(task)}>
-        Open task
+        View task
       </button>
     </section>
   );
