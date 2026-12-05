@@ -24,7 +24,6 @@ import '../styles/kanban.css';
 export default function KanbanPage() {
   const { projectId } = useParams();
 
-  // Authentication token
   const token = localStorage.getItem('access_token');
 
   const [project, setProject] = useState(
@@ -34,8 +33,8 @@ export default function KanbanPage() {
   const [tasks, setTasks] = useState(
     projectId ? [] : mockBoard.tasks
   );
-    
- const [canMoveToDone, setCanMoveToDone] = useState(true);
+
+  const [canMoveToDone, setCanMoveToDone] = useState(true);
 
   const [isLoading, setIsLoading] = useState(Boolean(projectId));
   const [error, setError] = useState('');
@@ -43,7 +42,6 @@ export default function KanbanPage() {
   const [activeStages, setActiveStages] = useState([]);
   const [selectedTaskId, setSelectedTaskId] = useState(null);
 
-  // Modals
   const [showAddTask, setShowAddTask] = useState(false);
   const [showAiWizard, setShowAiWizard] = useState(false);
 
@@ -96,6 +94,7 @@ export default function KanbanPage() {
   const showTaskOptions =
     Boolean(projectId) && !readOnly && templateId === 0;
 
+  // Overall progress: all project tasks
   const doneCount = tasks.filter(
     (task) => task.status === 'done'
   ).length;
@@ -103,6 +102,34 @@ export default function KanbanPage() {
   const progress = tasks.length > 0
     ? Math.round((doneCount / tasks.length) * 100)
     : 0;
+
+  // Individual progress: tasks belonging to each stage
+  const stageProgress = Object.fromEntries(
+    STAGES.map((stage) => {
+      const stageTasks = tasks.filter(
+        (task) => task.stage === stage.id
+      );
+
+      const completedTasks = stageTasks.filter(
+        (task) => task.status === 'done'
+      ).length;
+
+      const percentage = stageTasks.length > 0
+        ? Math.round(
+            (completedTasks / stageTasks.length) * 100
+          )
+        : 0;
+
+      return [
+        stage.id,
+        {
+          percentage,
+          completed: completedTasks,
+          total: stageTasks.length,
+        },
+      ];
+    })
+  );
 
   const nextTask = tasks.find(
     (task) => task.status === 'todo'
@@ -138,8 +165,10 @@ export default function KanbanPage() {
       return;
     }
 
-        if (newStatus === 'done' && !canMoveToDone) {
-      setError('Only QA or the project owner can move tasks to Done.');
+    if (newStatus === 'done' && !canMoveToDone) {
+      setError(
+        'Only QA or the project owner can move tasks to Done.'
+      );
       return;
     }
 
@@ -172,41 +201,80 @@ export default function KanbanPage() {
   }
 
   // Loading state
-if (isLoading) {
-  return (
-    <div className="loading-container">
-      <div className="compass-loader">
-        <svg viewBox="0 0 100 100" className="compass-icon">
-          {/* Outer compass circle */}
-          <circle
-            cx="50"
-            cy="50"
-            r="43"
-            fill="none"
-            stroke="#E5E7EB"
-            strokeWidth="3"
-          />
+  if (isLoading) {
+    return (
+      <div className="loading-container">
+        <div className="compass-loader">
+          <svg viewBox="0 0 100 100" className="compass-icon">
+            <circle
+              cx="50"
+              cy="50"
+              r="43"
+              fill="none"
+              stroke="#E5E7EB"
+              strokeWidth="3"
+            />
 
-          {/* Compass directions */}
-          <text x="50" y="17" textAnchor="middle" className="compass-direction">N</text>
-          <text x="50" y="91" textAnchor="middle" className="compass-direction">S</text>
-          <text x="12" y="54" textAnchor="middle" className="compass-direction">W</text>
-          <text x="88" y="54" textAnchor="middle" className="compass-direction">E</text>
+            <text
+              x="50"
+              y="17"
+              textAnchor="middle"
+              className="compass-direction"
+            >
+              N
+            </text>
 
-          {/* Rotating needle */}
-          <g className="compass-needle">
-            <path d="M50 25 L59 50 L50 45 L41 50 Z" fill="#E04444" />
-            <path d="M50 75 L59 50 L50 55 L41 50 Z" fill="#9CA3AF" />
-          </g>
+            <text
+              x="50"
+              y="91"
+              textAnchor="middle"
+              className="compass-direction"
+            >
+              S
+            </text>
 
-          <circle cx="50" cy="50" r="4" fill="#374151" />
-        </svg>
+            <text
+              x="12"
+              y="54"
+              textAnchor="middle"
+              className="compass-direction"
+            >
+              W
+            </text>
+
+            <text
+              x="88"
+              y="54"
+              textAnchor="middle"
+              className="compass-direction"
+            >
+              E
+            </text>
+
+            <g className="compass-needle">
+              <path
+                d="M50 25 L59 50 L50 45 L41 50 Z"
+                fill="#E04444"
+              />
+              <path
+                d="M50 75 L59 50 L50 55 L41 50 Z"
+                fill="#9CA3AF"
+              />
+            </g>
+
+            <circle
+              cx="50"
+              cy="50"
+              r="4"
+              fill="#374151"
+            />
+          </svg>
+        </div>
+
+        <p className="loading-text">Loading board…</p>
       </div>
-
-      <p className="loading-text">Loading board…</p>
-    </div>
-  );
-}
+    );
+  }
 
   // Project not found
   if (!project) {
@@ -228,6 +296,7 @@ if (isLoading) {
         description={project.description}
         progress={progress}
         stages={STAGES}
+        stageProgress={stageProgress}
         activeStages={activeStages}
         onToggleStage={toggleStage}
         backTo={projectId ? '/dashboard' : null}
@@ -247,7 +316,6 @@ if (isLoading) {
           </p>
         )}
 
-        {/* Next Task */}
         {nextTask && (
           <NextUpBanner
             task={nextTask}
@@ -255,7 +323,6 @@ if (isLoading) {
           />
         )}
 
-        {/* Kanban Columns */}
         <div className="kanban__columns">
           {BOARD_COLUMNS.map((column) => (
             <KanbanColumn
@@ -271,7 +338,7 @@ if (isLoading) {
               onMoveTask={
                 readOnly ? undefined : handleMoveTask
               }
-                            acceptsDrop={
+              acceptsDrop={
                 column.id !== 'done' || canMoveToDone
               }
             />
@@ -280,7 +347,6 @@ if (isLoading) {
 
       </main>
 
-      {/* Manual: Add Task modal */}
       {showAddTask && (
         <AddTaskModal
           projectId={projectId}
@@ -291,7 +357,6 @@ if (isLoading) {
         />
       )}
 
-      {/* AI Wizard */}
       {showAiWizard && (
         <AiWizardModal
           projectId={projectId}
@@ -300,7 +365,6 @@ if (isLoading) {
         />
       )}
 
-      {/* Task Details Drawer */}
       {selectedTask && (
         <TaskDrawer
           task={selectedTask}
