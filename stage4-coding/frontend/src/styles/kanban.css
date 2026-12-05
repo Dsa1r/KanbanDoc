@@ -1014,3 +1014,84 @@
     transition: none;
   }
 }
+
+/* Header top layout */
+
+.board-header__top {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.9fr)
+                         minmax(260px, 1.8fr)
+                         auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.board-header__identity {
+  min-width: 0;
+}
+
+.board-header__title {
+  margin-top: 0;
+}
+
+/* Journey in the middle */
+
+.stage-route {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+
+.stage-route__heading {
+  margin-bottom: 0;
+}
+
+.stage-route__title {
+  font-size: 12px;
+}
+
+.stage-route__description,
+.stage-route__live {
+  display: none;
+}
+
+.stage-route__canvas {
+  height: 85px;
+  margin-top: 2px;
+}
+
+/* Keep AI buttons in their original right position */
+
+.board-header__options {
+  position: static;
+  display: flex;
+  gap: 12px;
+  align-self: center;
+}
+
+/* Overall progress remains below the top row */
+
+.board-header__bottom {
+  margin-top: 14px;
+}
+
+@media (max-width: 900px) {
+  .board-header__top {
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+  }
+
+  .stage-route {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .board-header__options {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .stage-route__canvas {
+    height: 95px;
+  }
+}

@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom';
 import './BoardHeaderOptions.css';
 
@@ -72,7 +73,9 @@ function getSegmentPath(segment) {
 
 const FULL_ROUTE_PATH = ROUTE_SEGMENTS
   .map((segment, index) => {
-    if (index === 0) return getSegmentPath(segment);
+    if (index === 0) {
+      return getSegmentPath(segment);
+    }
 
     return `
       C ${segment.control1[0]} ${segment.control1[1]},
@@ -88,7 +91,7 @@ export default function BoardHeader({
   progress,
   stages,
   stageProgress = {},
-  activeStages,
+  activeStages = [],
   onToggleStage,
   backTo,
   showTaskOptions = false,
@@ -104,219 +107,260 @@ export default function BoardHeader({
         </Link>
       )}
 
-      <h1 className="board-header__title">
-        {projectName}
-      </h1>
+      {/* Top row: Project name + Journey + Actions */}
+      <div className="board-header__top">
 
-      {description && (
-        <p className="board-header__description">
-          {description}
-        </p>
-      )}
+        {/* Project identity */}
+        <div className="board-header__identity">
+          <h1 className="board-header__title">
+            {projectName}
+          </h1>
 
-      {showTaskOptions && (
-        <div
-          className="board-header__options"
-          role="group"
-          aria-label="Add tasks"
-        >
-          <button
-            type="button"
-            className="header-option"
-            onClick={onAiGenerate}
-          >
-            <span className="header-option__icon">✦</span>
-            <span>Generate with AI</span>
-          </button>
-
-          <button
-            type="button"
-            className="header-option"
-            onClick={onAddManual}
-          >
-            <span className="header-option__icon">+</span>
-            <span>Add tasks manually</span>
-          </button>
-        </div>
-      )}
-
-      {/* Project Development Journey */}
-      <section className="stage-route">
-
-        <div className="stage-route__heading">
-          <div>
-            <h2 className="stage-route__title">
-              Project Development Journey
-            </h2>
-
-            <p className="stage-route__description">
-              Track your progress across database, backend, and frontend
+          {description && (
+            <p className="board-header__description">
+              {description}
             </p>
+          )}
+        </div>
+
+        {/* Development Journey */}
+        <section className="stage-route">
+
+          <div className="stage-route__heading">
+            <h2 className="stage-route__title">
+              Development Journey
+            </h2>
           </div>
 
-          <span className="stage-route__live">
-            <span className="stage-route__live-dot" />
-            Live Progress
-          </span>
-        </div>
+          <div className="stage-route__canvas">
 
-        <div className="stage-route__canvas">
+            <svg
+              className="stage-route__svg"
+              viewBox="0 0 1000 180"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              {/* Road */}
+              <path
+                d={FULL_ROUTE_PATH}
+                className="stage-route__track"
+              />
 
-          <svg
-            className="stage-route__svg"
-            viewBox="0 0 1000 180"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            {/* Complete road */}
-            <path
-              d={FULL_ROUTE_PATH}
-              className="stage-route__track"
-            />
+              {/* Completed road for each stage */}
+              {stages.map((stage, index) => {
+                const percentage =
+                  stageProgress[stage.id]?.percentage ?? 0;
 
-            {/* Completed road for each stage */}
+                return (
+                  <path
+                    key={stage.id}
+                    d={getSegmentPath(ROUTE_SEGMENTS[index])}
+                    pathLength="100"
+                    className="stage-route__completed"
+                    style={{
+                      strokeDasharray: `${percentage} 100`,
+                    }}
+                  />
+                );
+              })}
+
+              {/* Road markings */}
+              <path
+                d={FULL_ROUTE_PATH}
+                className="stage-route__markings"
+              />
+
+              {/* Decorative trees */}
+              <g className="stage-route__trees">
+
+                <g transform="translate(95 105)">
+                  <path
+                    d="M0 12 L0 34"
+                    className="tree-trunk"
+                  />
+                  <ellipse
+                    cx="0"
+                    cy="0"
+                    rx="10"
+                    ry="17"
+                    className="tree-leaves"
+                  />
+                  <path
+                    d="M-5 2 L2 10 L5 4"
+                    className="tree-detail"
+                  />
+                </g>
+
+                <g transform="translate(520 125)">
+                  <path
+                    d="M0 10 L0 32"
+                    className="tree-trunk"
+                  />
+                  <ellipse
+                    cx="0"
+                    cy="0"
+                    rx="9"
+                    ry="16"
+                    className="tree-leaves"
+                  />
+                  <path
+                    d="M-4 2 L2 8 L4 3"
+                    className="tree-detail"
+                  />
+                </g>
+
+                <g transform="translate(855 105)">
+                  <path
+                    d="M0 10 L0 32"
+                    className="tree-trunk"
+                  />
+                  <ellipse
+                    cx="0"
+                    cy="0"
+                    rx="10"
+                    ry="17"
+                    className="tree-leaves"
+                  />
+                  <path
+                    d="M-5 2 L2 9 L5 3"
+                    className="tree-detail"
+                  />
+                </g>
+              </g>
+
+              {/* Finish flag */}
+              <g
+                className="stage-route__finish"
+                transform="translate(982 43)"
+              >
+                <path d="M0 0 L0 43" />
+                <path d="M0 1 L25 7 L0 15 Z" />
+              </g>
+            </svg>
+
+            {/* Moving stage markers */}
             {stages.map((stage, index) => {
-              const percentage =
-                stageProgress[stage.id]?.percentage ?? 0;
+              const data = stageProgress[stage.id] ?? {
+                percentage: 0,
+                completed: 0,
+                total: 0,
+              };
+
+              const point = getPoint(
+                ROUTE_SEGMENTS[index],
+                data.percentage
+              );
+
+              const info = STAGE_INFO[stage.id] ?? {
+                name: stage.label,
+                icon: '●',
+              };
 
               return (
-                <path
+                <div
                   key={stage.id}
-                  d={getSegmentPath(ROUTE_SEGMENTS[index])}
-                  pathLength="100"
-                  className="stage-route__completed"
+                  className="stage-runner"
                   style={{
-                    strokeDasharray: `${percentage} 100`,
+                    left: `${point.x / 10}%`,
+                    top: `${(point.y / 180) * 100}%`,
                   }}
-                />
+                  title={`${info.name}: ${data.percentage}%`}
+                  aria-label={`${info.name} progress ${data.percentage}%`}
+                >
+                  {info.icon}
+                </div>
               );
             })}
 
-            {/* Road markings */}
-            <path
-              d={FULL_ROUTE_PATH}
-              className="stage-route__markings"
-            />
+            {/* Fixed stage stations */}
+            {stages.map((stage, index) => {
+              const endpoint = ROUTE_SEGMENTS[index].end;
 
-            {/* Decorative trees */}
-            <g className="stage-route__trees">
-              <g transform="translate(95 105)">
-                <path d="M0 12 L0 34" className="tree-trunk" />
-                <ellipse cx="0" cy="0" rx="10" ry="17" className="tree-leaves" />
-                <path d="M-5 2 L2 10 L5 4" className="tree-detail" />
-              </g>
+              const data = stageProgress[stage.id] ?? {
+                percentage: 0,
+                completed: 0,
+                total: 0,
+              };
 
-              <g transform="translate(520 125)">
-                <path d="M0 10 L0 32" className="tree-trunk" />
-                <ellipse cx="0" cy="0" rx="9" ry="16" className="tree-leaves" />
-                <path d="M-4 2 L2 8 L4 3" className="tree-detail" />
-              </g>
+              const info = STAGE_INFO[stage.id] ?? {
+                name: stage.label,
+              };
 
-              <g transform="translate(855 105)">
-                <path d="M0 10 L0 32" className="tree-trunk" />
-                <ellipse cx="0" cy="0" rx="10" ry="17" className="tree-leaves" />
-                <path d="M-5 2 L2 9 L5 3" className="tree-detail" />
-              </g>
-            </g>
+              const isActive = activeStages.includes(stage.id);
 
-            {/* Final destination flag */}
-            <g className="stage-route__finish" transform="translate(982 43)">
-              <path d="M0 0 L0 43" />
-              <path d="M0 1 L25 7 L0 15 Z" />
-            </g>
-          </svg>
+              const isComplete =
+                data.total > 0 && data.percentage === 100;
 
-          {/* Moving stage markers */}
-          {stages.map((stage, index) => {
-            const data = stageProgress[stage.id] ?? {
-              percentage: 0,
-              completed: 0,
-              total: 0,
-            };
-
-            const point = getPoint(
-              ROUTE_SEGMENTS[index],
-              data.percentage
-            );
-
-            const info = STAGE_INFO[stage.id] ?? {
-              name: stage.label,
-              icon: '●',
-            };
-
-            return (
-              <div
-                key={stage.id}
-                className="stage-runner"
-                style={{
-                  left: `${point.x / 10}%`,
-                  top: `${(point.y / 180) * 100}%`,
-                }}
-                title={`${info.name}: ${data.percentage}%`}
-                aria-label={`${info.name} progress ${data.percentage}%`}
-              >
-                {info.icon}
-              </div>
-            );
-          })}
-
-          {/* Fixed end stations */}
-          {stages.map((stage, index) => {
-            const endpoint = ROUTE_SEGMENTS[index].end;
-
-            const data = stageProgress[stage.id] ?? {
-              percentage: 0,
-              completed: 0,
-              total: 0,
-            };
-
-            const info = STAGE_INFO[stage.id] ?? {
-              name: stage.label,
-            };
-
-            const isActive = activeStages.includes(stage.id);
-            const isComplete =
-              data.total > 0 && data.percentage === 100;
-
-            return (
-              <button
-                key={stage.id}
-                type="button"
-                className={[
-                  'stage-station',
-                  isActive ? 'stage-station--active' : '',
-                  isComplete ? 'stage-station--complete' : '',
-                  `stage-station--${stage.id}`,
-                ].filter(Boolean).join(' ')}
-                style={{
-                  left: `${endpoint[0] / 10}%`,
-                  top: `${(endpoint[1] / 180) * 100}%`,
-                }}
-                onClick={() => onToggleStage(stage.id)}
-                aria-pressed={isActive}
-                aria-label={`Filter ${info.name} tasks. ${data.completed} of ${data.total} completed`}
-                title={`Filter ${info.name} tasks`}
-              >
-                <span className="stage-station__flag">
-                  {isComplete ? '✓' : '⚑'}
-                </span>
-
-                <span className="stage-station__label">
-                  <strong>{info.name}</strong>
-                  <span>
-                    {data.percentage}% · {data.completed}/{data.total}
+              return (
+                <button
+                  key={stage.id}
+                  type="button"
+                  className={[
+                    'stage-station',
+                    isActive ? 'stage-station--active' : '',
+                    isComplete ? 'stage-station--complete' : '',
+                    `stage-station--${stage.id}`,
+                  ].filter(Boolean).join(' ')}
+                  style={{
+                    left: `${endpoint[0] / 10}%`,
+                    top: `${(endpoint[1] / 180) * 100}%`,
+                  }}
+                  onClick={() => onToggleStage(stage.id)}
+                  aria-pressed={isActive}
+                  aria-label={`Filter ${info.name} tasks`}
+                  title={`Filter ${info.name} tasks`}
+                >
+                  <span className="stage-station__flag">
+                    {isComplete ? '✓' : '⚑'}
                   </span>
-                </span>
-              </button>
-            );
-          })}
 
-        </div>
-      </section>
+                  <span className="stage-station__label">
+                    <strong>{info.name}</strong>
+                    <span>
+                      {data.percentage}% · {data.completed}/{data.total}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
 
-      {/* Overall progress across all tasks */}
+          </div>
+        </section>
+
+        {/* AI and Manual buttons */}
+        {showTaskOptions && (
+          <div
+            className="board-header__options"
+            role="group"
+            aria-label="Add tasks"
+          >
+            <button
+              type="button"
+              className="header-option"
+              onClick={onAiGenerate}
+            >
+              <span className="header-option__icon">✦</span>
+              <span>Generate with AI</span>
+            </button>
+
+            <button
+              type="button"
+              className="header-option"
+              onClick={onAddManual}
+            >
+              <span className="header-option__icon">+</span>
+              <span>Add tasks manually</span>
+            </button>
+          </div>
+        )}
+
+      </div>
+
+      {/* Overall Progress: all project tasks */}
       <div className="board-header__bottom">
+
         <div className="board-header__progress">
+
           <div className="board-header__progress-label">
             <span>Overall Progress</span>
             <strong>{progress}%</strong>
@@ -335,7 +379,9 @@ export default function BoardHeader({
               style={{ width: `${progress}%` }}
             />
           </div>
+
         </div>
+
       </div>
 
     </header>
