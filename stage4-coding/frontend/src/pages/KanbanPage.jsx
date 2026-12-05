@@ -291,6 +291,7 @@ export default function KanbanPage() {
         description={project.description}
         progress={progress}
         stages={STAGES}
+        tasks={tasks}
         stageProgress={stageProgress}
         activeStages={activeStages}
         onToggleStage={toggleStage}
