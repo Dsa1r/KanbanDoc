@@ -133,6 +133,9 @@ export default function BoardHeader({
           </div>
 
           <div className="stage-route__canvas">
+            <p className="stage-route__hint">
+  Select a stage station to view its tasks
+</p>
 
             <svg
               className="stage-route__svg"
