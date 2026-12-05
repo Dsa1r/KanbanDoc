@@ -699,60 +699,93 @@
   padding-bottom: 0;
 }
 
-/* =========================================
-   Project Development Journey
-========================================= */
+/* =================================
+   Header Layout
+================================= */
 
-.stage-route {
-  width: 100%;
-  margin-top: 28px;
+.board-header__top {
+  display: grid;
+  grid-template-columns:
+    minmax(150px, 0.8fr)
+    minmax(300px, 1.6fr)
+    minmax(250px, auto);
+  align-items: center;
+  gap: 18px;
 }
+
+.board-header__identity {
+  min-width: 0;
+}
+
+.board-header__identity .board-header__title {
+  overflow-wrap: anywhere;
+}
+
+/* =================================
+   Development Journey
+================================= */
+
+.board-header .stage-route {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Title above the journey */
 
 .stage-route__heading {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 4px;
+  justify-content: flex-start;
+  margin-bottom: 5px;
 }
 
 .stage-route__title {
   font-family: var(--font-body);
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--color-text);
 }
 
-.stage-route__description {
-  margin-top: 4px !important;
-  font-size: 12px;
-  color: var(--color-text-muted);
-}
+/* Hide unnecessary elements */
 
+.stage-route__description,
 .stage-route__live {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  background: #e4f1e7;
-  color: #356b47;
-  border-radius: 20px;
-  font-size: 11px;
-  white-space: nowrap;
+  display: none;
 }
 
-.stage-route__live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #32945a;
+/* Instruction above the route, aligned left */
+
+.stage-route__hint {
+  position: absolute;
+  top: 23px;
+  left: 0;
+  z-index: 8;
+  margin: 0;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-align: left;
 }
+
+/* Route area */
 
 .stage-route__canvas {
   position: relative;
   width: 100%;
-  height: 155px;
-  margin-top: 5px;
+  height: 120px;
+  margin-top: 0;
+  padding: 0;
+  background: var(--color-track);
+  border: none;
+  border-radius: 5px;
+  box-shadow: none;
+  overflow: visible;
 }
 
 .stage-route__svg {
@@ -788,7 +821,6 @@
   stroke-width: 2;
   stroke-dasharray: 13 13;
   stroke-linecap: round;
-  pointer-events: none;
 }
 
 /* Trees */
@@ -815,629 +847,56 @@
   stroke-linecap: round;
 }
 
-/* Finish flag */
-
-.stage-route__finish {
-  fill: none;
-  stroke: #55534d;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.stage-route__finish path:nth-child(2) {
-  fill: #55534d;
-}
-
-/* Moving stage icons */
+/* Moving stage circles */
 
 .stage-runner {
   position: absolute;
-  z-index: 4;
+  z-index: 5;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 38px;
+  height: 38px;
   transform: translate(-50%, -50%);
   border: 3px solid var(--color-surface);
   border-radius: 50%;
   background: var(--color-primary);
   color: white;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
-  box-shadow: 0 3px 8px rgba(43, 58, 51, 0.2);
-  transition:
-    left 0.6s ease,
-    top 0.6s ease;
+  box-shadow: 0 2px 8px rgba(43, 58, 51, 0.18);
+  transition: left 0.6s ease, top 0.6s ease;
   pointer-events: none;
 }
 
-/* Fixed stage stations */
+/* Building stations */
 
 .stage-station {
   position: absolute;
-  z-index: 3;
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-  gap: 3px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: var(--color-text);
-  transform: translate(-50%, -100%);
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
-.stage-station:hover {
-  transform: translate(-50%, -100%) scale(1.04);
-}
-
-.stage-station:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 4px;
-  border-radius: 8px;
-}
-
-.stage-station__flag {
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #8c8b83;
-  color: white;
-  font-size: 11px;
-  font-weight: 700;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
-}
-
-.stage-station--active .stage-station__flag {
-  background: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
-}
-
-.stage-station--complete .stage-station__flag {
-  background: var(--color-dark-green);
-}
-
-.stage-station__label {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  min-width: 82px;
-  padding: 5px 9px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 18px;
-  box-shadow: 0 2px 7px rgba(43, 58, 51, 0.08);
-  white-space: nowrap;
-}
-
-.stage-station__label strong {
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.stage-station__label span {
-  font-size: 9px;
-  color: var(--color-text-muted);
-}
-
-.stage-station--active .stage-station__label {
-  border-color: var(--color-primary);
-}
-
-/* Overall progress stays BELOW the journey */
-
-.board-header__bottom {
-  display: flex;
-  align-items: flex-start;
-  margin-top: 8px;
-}
-
-.board-header__progress {
-  width: min(300px, 100%);
-}
-
-/* Responsive */
-
-@media (max-width: 900px) {
-  .stage-route {
-    margin-top: 24px;
-  }
-
-  .stage-route__canvas {
-    height: 135px;
-  }
-}
-
-@media (max-width: 600px) {
-  .stage-route__title {
-    font-size: 14px;
-  }
-
-  .stage-route__description {
-    font-size: 10px;
-  }
-
-  .stage-route__canvas {
-    height: 115px;
-  }
-
-  .stage-runner {
-    width: 25px;
-    height: 25px;
-    font-size: 9px;
-  }
-
-  .stage-station__label {
-    min-width: 66px;
-    padding: 4px 5px;
-  }
-
-  .stage-station__label strong {
-    font-size: 9px;
-  }
-
-  .stage-station__label span {
-    font-size: 8px;
-  }
-
-  .stage-station__flag {
-    width: 17px;
-    height: 17px;
-    font-size: 9px;
-  }
-
-  .stage-route__live {
-    font-size: 9px;
-    padding: 4px 7px;
-  }
-
-  .stage-route__track,
-  .stage-route__completed {
-    stroke-width: 11;
-  }
-
-  .stage-route__markings {
-    stroke-width: 1.5;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stage-runner,
-  .stage-route__completed,
-  .stage-station {
-    transition: none;
-  }
-}
-
-/* Header top layout */
-
-.board-header__top {
-  display: grid;
-  grid-template-columns: minmax(160px, 0.9fr)
-                         minmax(260px, 1.8fr)
-                         auto;
-  align-items: center;
-  gap: 24px;
-}
-
-.board-header__identity {
-  min-width: 0;
-}
-
-.board-header__title {
-  margin-top: 0;
-}
-
-/* Journey in the middle */
-
-.stage-route {
-  min-width: 0;
-  width: 100%;
-  margin: 0;
-}
-
-.stage-route__heading {
-  margin-bottom: 0;
-}
-
-.stage-route__title {
-  font-size: 12px;
-}
-
-.stage-route__description,
-.stage-route__live {
-  display: none;
-}
-
-.stage-route__canvas {
-  height: 85px;
-  margin-top: 2px;
-}
-
-/* Keep AI buttons in their original right position */
-
-.board-header__options {
-  position: static;
-  display: flex;
-  gap: 12px;
-  align-self: center;
-}
-
-/* Overall progress remains below the top row */
-
-.board-header__bottom {
-  margin-top: 14px;
-}
-
-@media (max-width: 900px) {
-  .board-header__top {
-    grid-template-columns: 1fr auto;
-    gap: 16px;
-  }
-
-  .stage-route {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  .board-header__options {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .stage-route__canvas {
-    height: 95px;
-  }
-}
-
-/* ---------- Development Journey Card ---------- */
-
-.board-header .stage-route {
-  background: var(--color-track);
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  padding: 12px 16px;
-  min-width: 0;
-  width: 100%;
-  box-shadow: 0 2px 6px rgba(43, 58, 51, 0.04);
-}
-
-.stage-route__heading {
-  margin-bottom: 2px;
-}
-
-.stage-route__title {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.stage-route__canvas {
-  height: 100px;
-  margin-top: 4px;
-  overflow: visible;
-}
-
-/* ---------- Bigger moving stage circles ---------- */
-
-.stage-runner {
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: var(--color-primary);
-  color: white;
-  font-size: 15px;
-  font-weight: 700;
-  border: 3px solid var(--color-surface);
-  box-shadow: 0 2px 8px rgba(43, 58, 51, 0.18);
-  z-index: 4;
-  transition: left 0.6s ease, top 0.6s ease;
-}
-
-/* ---------- Bigger clickable stage stations ---------- */
-
-.stage-station {
-  min-width: 48px;
-  min-height: 48px;
-  padding: 5px;
-  transform: translate(-50%, -50%);
-  border: 2px solid var(--color-surface);
-  border-radius: 50%;
-  background: var(--color-dark-green);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 5;
-  box-shadow: 0 2px 8px rgba(43, 58, 51, 0.2);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
-}
-
-.stage-station:hover {
-  transform: translate(-50%, -50%) scale(1.12);
-  box-shadow: 0 4px 12px rgba(43, 58, 51, 0.22);
-}
-
-.stage-station:focus-visible {
-  outline: 3px solid var(--color-primary);
-  outline-offset: 3px;
-}
-
-.stage-station__flag {
-  font-size: 18px;
-  line-height: 1;
-}
-
-.stage-station__label {
-  position: absolute;
-  bottom: calc(100% + 7px);
-  left: 50%;
-  transform: translateX(-50%);
-  min-width: 76px;
-  padding: 5px 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  background: var(--color-surface);
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  white-space: nowrap;
-  box-shadow: 0 2px 6px rgba(43, 58, 51, 0.08);
-}
-
-.stage-station__label strong {
-  font-size: 10px;
-}
-
-.stage-station__label span {
-  font-size: 9px;
-  color: var(--color-text-muted);
-}
-
-.stage-station--active {
-  background: var(--color-primary);
-  box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.15);
-}
-
-.stage-station--complete {
-  background: var(--color-dark-green);
-}
-
-/* Keep the route responsive */
-@media (max-width: 900px) {
-  .board-header .stage-route {
-    padding: 12px;
-  }
-
-  .stage-route__canvas {
-    height: 110px;
-  }
-
-  .stage-station {
-    min-width: 44px;
-    min-height: 44px;
-  }
-}
-/* Building-shaped destination stations */
-
-.stage-station {
-  width: 52px;
-  height: 58px;
-  min-width: 52px;
-  min-height: 58px;
-  padding: 7px;
-  border: none;
-  border-radius: 10px 10px 5px 5px;
-  background: var(--color-primary);
-  color: white;
-  display: grid;
-  place-items: center;
-  transform: translate(-50%, -50%);
-  cursor: pointer;
   z-index: 6;
-  box-shadow: 0 3px 8px rgba(43, 58, 51, 0.2);
-}
-
-.stage-station__building {
-  width: 38px;
-  height: 38px;
-}
-
-.stage-station:hover {
-  transform: translate(-50%, -50%) scale(1.12);
-}
-
-.stage-station--active {
-  background: var(--color-dark-green);
-  outline: 3px solid rgba(192, 57, 43, 0.2);
-}
-
-.stage-station--complete {
-  background: var(--color-dark-green);
-}
-.stage-route__hint {
-  margin-top: 4px;
-  font-size: 10px;
-  color: var(--color-text-muted);
-  text-align: right;
-}
-
-.board-header .stage-route {
-  background: var(--color-track);
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  padding: 12px 16px;
-  min-width: 0;
-  width: 100%;
-  box-shadow: 0 1px 4px rgba(43, 58, 51, 0.05);
-}
-
-/* =================================
-   Header layout
-================================= */
-
-.board-header__top {
-  display: grid;
-  grid-template-columns:
-    minmax(150px, 0.8fr)
-    minmax(300px, 1.6fr)
-    minmax(250px, auto);
-  align-items: center;
-  gap: 18px;
-}
-
-.board-header__identity {
-  min-width: 0;
-}
-
-.board-header__identity .board-header__title {
-  overflow-wrap: anywhere;
-}
-
-/* =================================
-   Development Journey Card
-================================= */
-
-.board-header .stage-route {
-  position: relative;
-  width: 100%;
-  min-width: 0;
-  height: 150px;
-  padding: 12px 14px;
-  background: var(--color-track);
-  border: 1px solid #cfcac0;
-  border-radius: 5px;
-  box-shadow: 0 1px 4px rgba(43, 58, 51, 0.06);
-}
-
-.stage-route__heading {
-  margin-bottom: 0;
-}
-
-.stage-route__title {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.stage-route__canvas {
-  position: relative;
-  width: 100%;
-  height: 100px;
-  overflow: visible;
-}
-
-.stage-route__svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-/* =================================
-   Stage labels
-================================= */
-
-.stage-route__stage {
-  position: static;
-}
-
-.stage-station__label {
-  position: absolute;
-  z-index: 8;
-  transform: translate(-50%, -100%);
-  min-width: 85px;
-  padding: 5px 9px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  background: var(--color-surface);
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
-  border-radius: 7px;
-  box-shadow: 0 2px 5px rgba(43, 58, 51, 0.1);
-  white-space: nowrap;
-}
-
-.stage-station__label strong {
-  font-size: 11px;
-}
-
-.stage-station__label span {
-  font-size: 10px;
-  color: var(--color-text-muted);
-}
-
-/* =================================
-   Moving stage circles
-================================= */
-
-.stage-runner {
-  position: absolute;
-  width: 42px;
-  height: 42px;
   display: grid;
   place-items: center;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: var(--color-primary);
-  color: white;
-  font-size: 15px;
-  font-weight: 700;
-  border: 3px solid var(--color-surface);
-  box-shadow: 0 2px 8px rgba(43, 58, 51, 0.18);
-  z-index: 5;
-  transition: left 0.6s ease, top 0.6s ease;
-}
-
-/* =================================
-   Building stations
-================================= */
-
-.stage-station {
-  position: absolute;
-  width: 76px;
-  height: 92px;
-  min-width: 76px;
-  min-height: 92px;
+  width: 66px;
+  height: 82px;
+  min-width: 66px;
+  min-height: 82px;
   padding: 0;
   border: none;
   border-radius: 0;
   background: transparent;
-  display: grid;
-  place-items: center;
+  box-shadow: none;
   transform: translate(-50%, -50%);
   cursor: pointer;
-  z-index: 6;
-  box-shadow: none;
 }
 
 .stage-station__building {
   display: block;
-  width: 74px;
-  height: 92px;
+  width: 62px;
+  height: 78px;
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
 }
 
 .stage-station:hover {
-  transform: translate(-50%, -50%) scale(1.07);
+  transform: translate(-50%, -50%) scale(1.06);
 }
 
 .stage-station:focus-visible {
@@ -1451,59 +910,59 @@
     drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2));
 }
 
-/* =================================
-   Instruction
-================================= */
+/* Stage labels */
 
-.stage-route__hint {
-  margin-top: 3px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--color-text-muted);
-  text-align: center;
-}
-
-/* =================================
-   AI and Add Task cards
-================================= */
-
-.board-header__options {
-  position: static;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  gap: 10px;
-}
-
-.header-option {
+.stage-station__label {
+  position: absolute;
+  z-index: 8;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 76px;
+  padding: 4px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  width: 112px;
-  min-height: 120px;
-  padding: 10px;
-  text-align: center;
+  gap: 2px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: none;
+  border-radius: 6px;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(43, 58, 51, 0.08);
 }
 
-.header-option > span:last-child {
-  width: 100%;
-  text-align: center;
-  line-height: 1.4;
+.stage-station__label strong {
+  font-size: 10px;
+  font-weight: 700;
 }
 
-/* =================================
-   Responsive
-================================= */
+.stage-station__label span {
+  font-size: 9px;
+  color: var(--color-text-muted);
+}
+
+/* Overall progress */
+
+.board-header__bottom {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 14px;
+}
+
+.board-header__progress {
+  width: min(300px, 100%);
+}
+
+/* Responsive */
 
 @media (max-width: 1000px) {
   .board-header__top {
     grid-template-columns: 1fr 1fr;
   }
 
-  .board-header__options {
+  .stage-route {
     grid-column: 1 / -1;
-    justify-content: flex-end;
   }
 }
 
@@ -1512,12 +971,46 @@
     grid-template-columns: 1fr;
   }
 
-  .board-header .stage-route {
-    height: 150px;
+  .stage-route__canvas {
+    height: 115px;
   }
 
-  .board-header__options {
-    grid-column: auto;
-    justify-content: flex-start;
+  .stage-runner {
+    width: 25px;
+    height: 25px;
+    font-size: 9px;
+  }
+
+  .stage-station {
+    width: 55px;
+    height: 70px;
+    min-width: 55px;
+    min-height: 70px;
+  }
+
+  .stage-station__building {
+    width: 52px;
+    height: 66px;
+  }
+
+  .stage-station__label {
+    min-width: 62px;
+    padding: 3px 5px;
+  }
+
+  .stage-station__label strong {
+    font-size: 9px;
+  }
+
+  .stage-route__hint {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-runner,
+  .stage-route__completed,
+  .stage-station {
+    transition: none;
   }
 }
