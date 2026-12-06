@@ -23,7 +23,10 @@ export default function PhasePanel({ phase }) {
       <header className="panel__head">
         <div className="panel__head-row">
           <div>
-            <p className="panel__eyebrow">Phase {phase.id} of {PHASES.length}</p>
+            <p className="panel__eyebrow">
+              <span className="panel__eyebrow-dot" aria-hidden="true" />
+              Phase {phase.id} of {PHASES.length}
+            </p>
             <h2 className="panel__title">{phase.name}</h2>
           </div>
         </div>
