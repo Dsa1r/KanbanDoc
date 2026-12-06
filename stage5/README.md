@@ -150,7 +150,7 @@ The project was built in three phases: **Database → Backend → Frontend**, an
 | Deliverable | Link |
 |---|---|
 | Presentation Slide Deck | [View Slides](https://www.canva.com/design/xxxxx) |
-| Live MVP | [DevCompass Live]([https://kanbandoc.vercel.app/]) |
+| Live MVP | [DevCompass Live](https://kanbandoc.vercel.app/) |
 | GitHub Repository | [GitHub](https://github.com/dsa1r/kanbandoc) |
 | Demo Video | [Watch on Google Drive](https://youtu.be/xxxxx) |
 | Project Poster | [View Poster](https://docs.google.com/document/d/1c_bKcCW4Z9pHRHe7W4eIPmw7kOLUxB9X/edit?usp=sharing) |
