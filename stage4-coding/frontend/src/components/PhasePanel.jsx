@@ -1,13 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { PHASES } from '../data/phases.js'
 
-function Section({ num, title, children }) {
+function Section({ title, children }) {
   return (
     <section className="panel-section">
-      <h3 className="panel-section__title">
-        <span className="panel-section__num">{num}</span>
-        {title}
-      </h3>
+      <h3 className="panel-section__title">{title}</h3>
       <span className="panel-section__rule" />
       {children}
     </section>
@@ -41,11 +38,11 @@ export default function PhasePanel({ phase }) {
       </header>
 
       <div className="panel__body" ref={bodyRef}>
-        <Section num="01" title="Why It Matters">
+        <Section title="Why It Matters">
           <p className="panel__text">{phase.why}</p>
         </Section>
 
-        <Section num="02" title="What to Build">
+        <Section title="What to Build">
           <ol className="build-list">
             {phase.build.map((step, i) => (
               <li key={step}>
@@ -56,7 +53,7 @@ export default function PhasePanel({ phase }) {
           </ol>
         </Section>
 
-        <Section num="03" title="Tools & Resources">
+          <Section title="Tools & Resources">
           <ul className="tool-list">
             {phase.tools.map((t) => (
               <li key={t.name}>

@@ -352,17 +352,12 @@
   font-size: 21px;
 }
 
-.panel-section__num {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--red);
-}
 
 .panel-section__rule {
   display: block;
   width: 38px;
   height: 1px;
-  margin: 8px 0 20px 28px;
+    margin: 8px 0 20px;
 }
 
 .panel__text {
