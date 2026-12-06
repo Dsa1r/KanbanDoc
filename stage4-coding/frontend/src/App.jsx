@@ -9,6 +9,7 @@ import SettingsPage from './pages/SettingsPage.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import SiteLayout from './components/SiteLayout.jsx'
 import GettingStartedPage from './pages/GettingStartedPage.jsx'
+import FaqPage from './pages/FaqPage.jsx'
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
       <Route element={<SiteLayout />}>
         <Route path="/" element={<LandingPage />} />
         <Route path="/getting-started" element={<GettingStartedPage />} />
+        <Route path="/faq" element={<FaqPage />} />
         <Route path="/auth" element={<AuthPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/roadmap" element={<LearningPathPage />} />

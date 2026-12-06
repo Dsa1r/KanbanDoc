@@ -1,0 +1,371 @@
+.faq {
+  --faq-text: var(--secondary-deep);
+  --faq-muted: color-mix(in srgb, var(--secondary-deep) 68%, var(--bg));
+  min-height: 100vh;
+  padding-bottom: 96px;
+  background: var(--bg);
+  color: var(--faq-text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+.faq svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Hero ---------- */
+.faq__hero {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.faq__crumbs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  color: var(--faq-muted);
+}
+
+.faq__crumbs strong {
+  font-weight: 600;
+  color: var(--faq-text);
+}
+
+.faq__crumb-sep {
+  width: 1px;
+  height: 12px;
+  background: var(--border);
+}
+
+.faq__badge {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--sakura);
+  color: var(--primary);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.faq__title {
+  margin: 22px 0 0;
+  font-size: clamp(38px, 6vw, 54px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.faq__title span {
+  display: block;
+  color: var(--primary);
+}
+
+.faq__lead {
+  max-width: 460px;
+  margin: 22px 0 32px;
+  font-size: 15px;
+  color: var(--faq-muted);
+}
+
+/* ---------- Search ---------- */
+.faq__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 410px;
+  height: 48px;
+  padding: 0 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--faq-muted);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.faq__search:focus-within {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--secondary) 15%, transparent);
+}
+
+.faq__search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--faq-text);
+  font-size: 14px;
+}
+
+.faq__search input::placeholder {
+  color: var(--faq-muted);
+}
+
+.faq__search input:focus-visible {
+  outline: none;
+}
+
+.faq__search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.faq__search kbd {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--bg);
+  font-family: inherit;
+  font-size: 11px;
+  color: var(--faq-muted);
+}
+
+/* ---------- Filter chips ---------- */
+.faq__filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.faq__chip {
+  height: 36px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--faq-text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.faq__chip:hover {
+  border-color: var(--secondary);
+}
+
+.faq__chip.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--surface);
+  font-weight: 600;
+}
+
+/* ---------- List ---------- */
+.faq__list {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.faq__group {
+  margin-bottom: 36px;
+}
+
+.faq__group-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.faq__group-num {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--sakura);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.faq__group-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.faq__group-count {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--faq-muted);
+}
+
+/* ---------- Accordion item ---------- */
+.faq__item {
+  margin-bottom: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.15s;
+}
+
+.faq__item.is-open {
+  border-color: var(--primary);
+}
+
+.faq__item h3 {
+  margin: 0;
+}
+
+.faq__q {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 20px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.faq__q-num {
+  flex: none;
+  font-size: 11px;
+  color: var(--faq-muted);
+}
+
+.faq__item.is-open .faq__q-num {
+  color: var(--primary);
+}
+
+.faq__q-text {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.faq__toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--faq-text);
+  transition: background 0.15s, color 0.15s;
+}
+
+.faq__item.is-open .faq__toggle {
+  background: var(--primary);
+  color: var(--surface);
+}
+
+.faq__toggle-vertical {
+  transform-origin: center;
+  transition: transform 0.2s;
+}
+
+.faq__item.is-open .faq__toggle-vertical {
+  transform: scaleY(0);
+}
+
+/* Smooth height animation without measuring in JS */
+.faq__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+}
+
+.faq__item.is-open .faq__panel {
+  grid-template-rows: 1fr;
+}
+
+.faq__panel-inner {
+  overflow: hidden;
+  padding: 0 66px 0 51px;
+}
+
+.faq__item.is-open .faq__panel-inner {
+  padding-bottom: 20px;
+}
+
+.faq__panel p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--faq-muted);
+}
+
+.faq__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.faq__link:hover {
+  text-decoration: underline;
+}
+
+.faq__link svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ---------- Empty state ---------- */
+.faq__empty {
+  padding: 48px 0;
+  text-align: center;
+  color: var(--faq-muted);
+}
+
+.faq__empty button {
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Closed answers must not be reachable by keyboard/screen readers */
+.faq__panel-inner {
+  transition: visibility 0s linear 0.25s;
+}
+
+.faq__item:not(.is-open) .faq__panel-inner {
+  visibility: hidden;
+}
+
+.faq__item.is-open .faq__panel-inner {
+  transition-delay: 0s;
+}
+
+@media (max-width: 520px) {
+  .faq__q {
+    padding: 14px 14px;
+    gap: 10px;
+  }
+
+  .faq__panel-inner {
+    padding: 0 16px 0 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__panel,
+  .faq__toggle-vertical {
+    transition: none;
+  }
+}

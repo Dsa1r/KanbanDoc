@@ -193,7 +193,7 @@ export default function Footer() {
               </div>
             )}
           </div>
-          <FooterLink label="FAQ" to="" />
+          <FooterLink label="FAQ" to="/faq" />
         </div>
 
         <nav className="site-footer__column" aria-label="About DevCompass">
