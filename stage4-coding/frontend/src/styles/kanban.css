@@ -1203,3 +1203,58 @@
   font-family: var(--font-heading);
   font-weight: 600;
 }
+/* ===== عناوين أخف ===== */
+.board-header__title {
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.next-up__title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.kanban-column__title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.task-card__title {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.drawer__title {
+  font-weight: 600;
+}
+
+/* ===== مسافات أرحب ===== */
+.next-up {
+  margin-bottom: 32px;
+  padding: 20px 24px 20px 28px;
+}
+
+.kanban__columns {
+  gap: 20px;
+}
+
+.kanban-column {
+  padding: 18px;
+}
+
+.kanban-column__list {
+  gap: 12px;
+}
+
+.task-card {
+  padding: 14px 16px;
+}
+
+/* ===== بطاقات Generate / Add أصغر ===== */
+.board-header .board-header__options .header-option {
+  height: 104px;
+  min-height: 104px;
+}
