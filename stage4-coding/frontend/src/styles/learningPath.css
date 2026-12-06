@@ -97,12 +97,39 @@
   color: var(--muted);
 }
 
-/* ---------- Roadmap ---------- */
 .roadmap {
   position: relative;
   container-type: inline-size;
   width: min(680px, 100%);
-  margin: 72px auto 0;
+  margin: 56px auto 0;
+}
+
+.roadmap__glow {
+  position: absolute;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.roadmap__glow--pink {
+  left: -8%;
+  top: 30%;
+  background: var(--sakura);
+}
+
+.roadmap__glow--gold {
+  right: -6%;
+  top: 4%;
+  background: #efe0bd;
+}
+
+.roadmap__glow--green {
+  right: 8%;
+  bottom: -6%;
+  background: #dfe8df;
 }
 
 .roadmap__path {
@@ -113,22 +140,46 @@
   overflow: visible;
 }
 
-.roadmap__road,
-.roadmap__dots {
+.roadmap__line {
   fill: none;
+  stroke: url(#roadmap-line);
+  stroke-width: 1.6;
+  stroke-dasharray: 2 6;
   stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
-.roadmap__road {
-  stroke: #e8dfca;
-  stroke-width: 24;
+.roadmap__end--start {
+  fill: var(--secondary);
 }
 
-.roadmap__dots {
-  stroke: var(--ink);
-  stroke-width: 2;
-  stroke-dasharray: 0.1 10;
+.roadmap__end--launch {
+  fill: var(--gold);
+}
+
+.roadmap__end-ring {
+  fill: none;
+  stroke-width: 1;
+}
+
+.roadmap__end-ring--start {
+  stroke: rgba(46, 74, 59, 0.3);
+}
+
+.roadmap__end-ring--launch {
+  stroke: rgba(199, 154, 59, 0.45);
+}
+
+.roadmap__tag {
+  position: absolute;
+  font-size: clamp(9px, 1.6cqw, 11px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.roadmap__tag--launch {
+  color: #a7852f;
 }
 
 .phase__node {
@@ -136,72 +187,111 @@
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  border-radius: 50%;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: clamp(8px, 1.5cqw, 10px);
+  font-weight: 600;
+  color: var(--muted);
   background: var(--panel);
   border: 1px solid var(--line);
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: clamp(12px, 2.4cqw, 16px);
-  font-weight: 600;
-  padding: 0;
+  border-radius: 50%;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .phase__node:hover {
-  border-color: var(--red);
   color: var(--red);
-}
-
-.phase.is-active .phase__node:hover {
-  color: #fff;
+  border-color: var(--red);
 }
 
 .phase.is-active .phase__node {
+  color: #fff;
   background: var(--red);
   border-color: var(--red);
-  color: #fff;
+  box-shadow: 0 0 0 6px rgba(200, 55, 45, 0.14);
 }
 
 .phase__card {
   position: absolute;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-  padding: 0 clamp(10px, 2.6cqw, 18px);
+  gap: 8px;
+  padding: clamp(10px, 2cqw, 14px) clamp(10px, 2.2cqw, 16px);
   text-align: left;
   color: var(--ink);
-  background: var(--panel);
+  background: rgba(255, 252, 246, 0.85);
+  backdrop-filter: blur(6px);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  border-radius: 2px;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(33, 53, 40, 0.04), 0 12px 28px -8px rgba(33, 53, 40, 0.12);
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .phase__card:hover {
-  background: #fff;
+  transform: translateY(-2px);
 }
 
 .phase.is-active .phase__card {
-  background: var(--red-soft);
-  border-color: var(--red);
-  border-left-color: var(--accent);
+  border-color: rgba(200, 55, 45, 0.45);
+  box-shadow: 0 0 0 4px rgba(200, 55, 45, 0.07), 0 16px 32px -10px rgba(200, 55, 45, 0.28);
+}
+
+.phase__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.phase__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: clamp(26px, 5cqw, 34px);
+  aspect-ratio: 1;
+  color: var(--forest);
+  background: #f3ede2;
+  border-radius: 10px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.phase.is-active .phase__icon {
+  color: #fff;
+  background: var(--red);
 }
 
 .phase__label {
-  font-size: clamp(8px, 1.5cqw, 10px);
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  display: block;
+  font-family: var(--mono);
+  font-size: clamp(8px, 1.4cqw, 10px);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
+.phase.is-active .phase__label {
+  color: var(--red);
+}
+
 .phase__name {
-  font-family: var(--font-serif);
-  font-size: clamp(14px, 3.1cqw, 21px);
+  display: block;
+  font-size: clamp(13px, 2.4cqw, 16px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: 1.2;
+}
+
+.phase__summary {
+  font-size: clamp(10px, 1.8cqw, 12px);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phase__card,
+  .phase__node {
+    transition: none;
+  }
 }
 
 /* ---------- Side panel ---------- */

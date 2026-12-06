@@ -1,10 +1,10 @@
-export const MAP_SIZE = { w: 680, h: 460 }
+export const MAP_SIZE = { w: 680, h: 520 }
 export const PHASES = [
   {
     id: 1,
     name: 'Database Stage',
     accent: '#6f55a3',
-    pos: { cx: 42, cy: 48, r: 39, card: { x: 96, y: 2 } },
+    pos: { cx: 250, cy: 100, r: 14, card: { x: 26, y: 50 } },
     summary: 'Design the source of truth your product can safely grow on.',
     why: 'A thoughtful data model keeps every feature predictable. It gives your team shared language, protects data integrity, and prevents expensive migrations later.',
     build: [
@@ -22,7 +22,7 @@ export const PHASES = [
     id: 2,
     name: 'Backend Stage',
     accent: '#1f8a80',
-    pos: { cx: 465, cy: 200, r: 37, card: { x: 519, y: 153 } },
+    pos: { cx: 430, cy: 260, r: 14, card: { x: 454, y: 210 } },
     summary: 'Turn your data model into a secure, well-defined API.',
     why: 'The backend is where rules live. Validation, permissions, and business logic belong in one trusted place instead of being repeated across every screen.',
     build: [
@@ -40,7 +40,7 @@ export const PHASES = [
     id: 3,
     name: 'Frontend Stage',
     accent: '#b0366b',
-    pos: { cx: 81, cy: 407, r: 37, card: { x: 135, y: 360 } },
+    pos: { cx: 250, cy: 420, r: 14, card: { x: 26, y: 370 } },
     summary: 'Give people a clear, friendly way to use what you built.',
     why: 'The interface is the product for most users. Clear states, helpful errors, and fast feedback make the underlying work visible and trustworthy.',
     build: [
