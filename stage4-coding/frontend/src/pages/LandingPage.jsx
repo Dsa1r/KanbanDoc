@@ -68,6 +68,47 @@ const STAGES = [
   },
 ];
 
+const REPO_URL = 'https://github.com/Dsa1r/KanbanDoc';
+
+const TEAM = [
+  {
+    name: 'Reema Alshahrani',
+    initials: 'RA',
+    linkedin: 'https://www.linkedin.com/in/reema-alshahrani-56993236a',
+    github: 'https://github.com/ReemaAlshahrani',
+  },
+  {
+    name: 'Dana Alqwaifel',
+    initials: 'DA',
+    linkedin: 'https://www.linkedin.com/in/dana-alqwaifel-b0b508268',
+    github: 'https://github.com/Dsa1r',
+  },
+  {
+    name: 'Noura Alosaimi',
+    initials: 'NA',
+    linkedin: '',
+    github: 'https://github.com/nourafah1',
+  },
+];
+
+function LinkedInIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0" />
+    </svg>
+  );
+}
+
+function GitHubIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+    </svg>
+  );
+}
 const FEATURES = [
   {
     n: '01',
@@ -161,6 +202,7 @@ function LandingPage() {
           <div ref={scene} className="landing__hero-scene">
             <section className="landing__hero">
               <div ref={copy} className="landing__hero-text">
+                 <p className="landing__eyebrow">DEVCOMPASS</p>
                 <h1 className="landing__title">
                   Always know your <span className="landing__accent">next step.</span>
                 </h1>
@@ -277,6 +319,34 @@ function LandingPage() {
                 </article>
               ))}
             </div>
+          </section>
+            <section className="landing__team">
+            <p className="landing__eyebrow">THE TEAM</p>
+            <h2 className="landing__h2">Meet the people behind DevCompass.</h2>
+
+            <div className="landing__team-grid">
+              {TEAM.map((member) => (
+                <article key={member.name} className="landing__member">
+                  <span className="landing__member-avatar" aria-hidden="true">{member.initials}</span>
+                  <h3 className="landing__member-name">{member.name}</h3>
+                  <p className="landing__member-role">Full Stack Developer</p>
+                  <div className="landing__member-links">
+                    {member.linkedin && (
+                      <a href={member.linkedin} target="_blank" rel="noreferrer" aria-label={`${member.name} on LinkedIn`}>
+                        <LinkedInIcon />
+                      </a>
+                    )}
+                    <a href={member.github} target="_blank" rel="noreferrer" aria-label={`${member.name} on GitHub`}>
+                      <GitHubIcon />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <a href={REPO_URL} target="_blank" rel="noreferrer" className="landing__repo">
+              <GitHubIcon /> View the project on GitHub
+            </a>
           </section>
 
           <section className="landing__cta">
