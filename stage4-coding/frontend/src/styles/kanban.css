@@ -14,7 +14,7 @@
   --color-track: #ece4d6;
   --color-dark-green: #2f4a3a;
 
-  --font-heading: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   min-height: 100vh;
@@ -1182,22 +1182,24 @@
   justify-content: start;
 }
 
-.board-header__title {
-  font-weight: 700;      /* كان 500 */
-}
-
-.next-up__title {
-  font-weight: 700;      /* كان 400 */
-}
-
-.kanban-column__title {
-  font-weight: 700;      /* كان 400 */
-}
-
+.board-header__title,
+.next-up__title,
+.kanban-column__title,
 .drawer__title {
-  font-weight: 700;      /* كان 500 */
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.kanban-column__title,
+.next-up__title {
+  font-size: 20px;
+}
+
+.board-header__title {
+  font-size: clamp(26px, 2.6vw, 34px);
 }
 
 .task-card__title {
-  font-weight: 600;      /* كان 500 */
+  font-family: var(--font-heading);
+  font-weight: 600;
 }
