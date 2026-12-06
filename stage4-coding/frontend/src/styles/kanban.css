@@ -1181,3 +1181,23 @@
 .board-header__options {
   justify-content: start;
 }
+
+.board-header__title {
+  font-weight: 700;      /* كان 500 */
+}
+
+.next-up__title {
+  font-weight: 700;      /* كان 400 */
+}
+
+.kanban-column__title {
+  font-weight: 700;      /* كان 400 */
+}
+
+.drawer__title {
+  font-weight: 700;      /* كان 500 */
+}
+
+.task-card__title {
+  font-weight: 600;      /* كان 500 */
+}
