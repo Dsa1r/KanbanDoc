@@ -33,9 +33,6 @@ export default function ForgotPasswordModal({ onClose }) {
       <div className="modal__box" role="dialog" aria-modal="true" aria-labelledby="forgot-title">
         <button type="button" className="modal__close" aria-label="Close" onClick={onClose}>×</button>
         <h2 id="forgot-title" className="modal__title">Reset your password</h2>
-        <span className="auth-rule" />
-        <p className="auth-sub">Enter your email and we’ll send you a link to choose a new password.</p>
-
         {message ? (
           <>
             <p className="auth-message auth-message--ok" role="status">{message}</p>
