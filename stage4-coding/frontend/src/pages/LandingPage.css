@@ -223,6 +223,30 @@
   }
 }
 
+.landing__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 3px 12px 3px 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--secondary-deep);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.landing__badge-icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  color: var(--surface);
+  background: var(--primary);
+  border-radius: 50%;
+}
+
 .landing__title {
   margin: 0 0 20px;
   font-family: var(--font-landing-heading);
