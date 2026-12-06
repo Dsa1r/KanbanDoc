@@ -248,13 +248,9 @@
 /* =========================================
    Road
 ========================================= */
-
+  
 .stage-route__track {
-  fill: none;
-  stroke: #c9c5bd;
-  stroke-width: 15;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke: #ddd5c5;
 }
 
 .stage-route__completed {
