@@ -185,23 +185,22 @@ export default function GettingStartedPage() {
           <section id="workflow" className="guide__section">
             <p className="guide__label">Understand your workflow</p>
             <h2 className="guide__heading">Track each task by its status.</h2>
-            <ol className="guide__flow">
-              {STATUSES.map((status, index) => (
+             <ol className="guide__flow">
+              {STATUSES.map((status) => (
                 <li key={status.title} className="guide__flow-item">
-                  <span className="guide__pill">{status.title}</span>
+                  <strong className="guide__flow-title">{status.title}</strong>
                   <p className="guide__flow-text">{status.text}</p>
-                  {index < STATUSES.length - 1 && <span className="guide__arrow" aria-hidden="true">→</span>}
                 </li>
               ))}
             </ol>
           </section>
 
-          <Link to="/dashboard" className="guide__next">
+           <Link to="/dashboard" className="guide__next">
             <span>
               <span className="guide__next-label">Ready when you are</span>
-              <span className="guide__next-title">Go to Dashboard</span>
+              <span className="guide__next-title">Make your next step clear.</span>
             </span>
-            <span aria-hidden="true">→</span>
+            <span className="guide__next-button">Go to Dashboard →</span>
           </Link>
         </article>
       </div>
