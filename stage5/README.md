@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="assets/logo.png" alt="DevCompass Logo" width="180">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/devcompass-logo-light.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/devcompass-logo-dark.svg">
+    <img src="assets/devcompass-logo-dark.svg" alt="DevCompass Logo" width="180">
+  </picture>
 </p>
 
 <h1 align="center">DevCompass</h1>
