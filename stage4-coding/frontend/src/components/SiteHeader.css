@@ -291,3 +291,9 @@
     transition: none !important;
   }
 }
+
+.site-header__logo-img {
+  height: 40px;
+  width: auto;
+  display: block;
+}

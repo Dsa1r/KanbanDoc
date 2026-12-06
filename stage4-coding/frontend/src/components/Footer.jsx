@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { CompassIcon } from './Icons.jsx';
 import './Footer.css';
+import logoDark from '../assets/devcompass-logo-dark.svg';
+
 
 const CONTACT_EMAIL = 'devcompass.support@gmail.com';
 const X_HANDLE = 'Devcompass_App';
@@ -189,10 +190,7 @@ export default function Footer() {
       <div className="site-footer__inner">
         <div className="site-footer__brand">
           <Link to="/" className="site-footer__logo-link" aria-label="DevCompass home" onClick={handleLogoClick}>
-            <span className="site-footer__logo">
-              <CompassIcon />
-            </span>
-            <span className="site-footer__name">DevCompass</span>
+            <img src={logoDark} alt="DevCompass" className="site-footer__logo-img" />
           </Link>
           <p className="site-footer__built">DevCompass helps junior developers organize their projects, manage tasks, and track their progress, all in one simple workspace.</p>
         </div>

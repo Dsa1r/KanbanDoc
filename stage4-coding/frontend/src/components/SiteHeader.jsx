@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
-import { CompassIcon, ChevronDownIcon, SettingsIcon, LogoutIcon } from './Icons.jsx';
+import { ChevronDownIcon, SettingsIcon, LogoutIcon } from './Icons.jsx';
 import './SiteHeader.css';
+import logoLight from '../assets/devcompass-logo-light.svg';
+
 
 const NAV_LINKS = [
   { to: '/', label: 'Home', end: true },
@@ -68,12 +70,9 @@ export default function SiteHeader() {
 
   return (
     <header className="site-header">
-      <Link to={user ? '/dashboard' : '/'} className="site-header__brand" aria-label="DevCompass home">
-        <span className="site-header__logo">
-          <CompassIcon />
-        </span>
-        <span className="site-header__name">DevCompass</span>
-      </Link>
+<Link to={user ? '/dashboard' : '/'} className="site-header__brand" aria-label="DevCompass home">
+  <img src={logoLight} alt="DevCompass" className="site-header__logo-img" />
+</Link>
 
       <nav className="site-header__nav" aria-label="Main">
         {NAV_LINKS.map((link) => (
