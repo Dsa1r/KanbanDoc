@@ -248,9 +248,9 @@
 /* =========================================
    Road
 ========================================= */
-  
+
 .stage-route__track {
-  stroke: #ddd5c5;
+  stroke: transparent;
 }
 
 .stage-route__completed {
