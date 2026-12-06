@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { CompassIcon } from './Icons.jsx';
 import './Footer.css';
 
@@ -7,18 +7,26 @@ const CONTACT_EMAIL = 'devcompass.support@gmail.com';
 const X_HANDLE = 'Devcompass_App';
 const X_URL = `https://x.com/${X_HANDLE}`;
 const GITHUB_URL = 'https://github.com/Dsa1r/KanbanDoc';
-const LINKEDIN_URL = '';
 const SUGGESTIONS_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Suggestion / Complaint')}`;
 
-const RESOURCES = [
-  { label: 'Getting started', to: '/getting-started'},
-  { label: "What's new", to: '' },
+const PRODUCT = [
+  { label: 'Home', to: '/' },
+  { label: 'Projects', to: '/dashboard' },
+  { label: 'Roadmap', to: '/roadmap' },
+  { label: 'Getting started', to: '/getting-started' },
 ];
 
-const ABOUT = [
-  { label: 'Suggestions & complaints', href: SUGGESTIONS_URL },
-  { label: 'Privacy policy', to: '' },
+const TEAM = [
+  { name: 'Reema Alshahrani', url: 'https://www.linkedin.com/in/reema-alshahrani-56993236a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app' },
+  { name: 'Dana Alqwaifel', url: 'https://www.linkedin.com/in/dana-alqwaifel-b0b508268?utm_source=share_via&utm_content=profile&utm_medium=member_ios' },
+  { name: 'Noura Alosaimi', url: 'https://www.linkedin.com/in/dana-alqwaifel-b0b508268?utm_source=share_via&utm_content=profile&utm_medium=member_ios' },
+
 ];
+
+function scrollToTop() {
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, left: 0, behavior: reduce ? 'auto' : 'smooth' });
+}
 
 function XIcon({ size = 16 }) {
   return (
@@ -61,7 +69,6 @@ function MailIcon() {
 const SOCIALS = [
   { label: 'X', url: X_URL, Icon: XIcon },
   { label: 'GitHub', url: GITHUB_URL, Icon: GitHubIcon },
-  { label: 'LinkedIn', url: LINKEDIN_URL, Icon: LinkedInIcon },
 ];
 
 function SocialLink({ label, url, Icon }) {
@@ -92,6 +99,8 @@ function SocialLink({ label, url, Icon }) {
 }
 
 function FooterLink({ label, to, href }) {
+  const { pathname } = useLocation();
+
   if (href) {
     return (
       <a className="site-footer__link" href={href}>
@@ -101,8 +110,17 @@ function FooterLink({ label, to, href }) {
   }
 
   if (to) {
+    // Already on this page (e.g. scrolled down on Getting started): the route
+    // does not change, so scroll back to the top ourselves.
+    const handleClick = (event) => {
+      if (pathname === to) {
+        event.preventDefault();
+        scrollToTop();
+      }
+    };
+
     return (
-      <Link className="site-footer__link" to={to}>
+      <Link className="site-footer__link" to={to} onClick={handleClick}>
         {label}
       </Link>
     );
@@ -115,9 +133,41 @@ function FooterLink({ label, to, href }) {
   );
 }
 
+function Credit() {
+  const team = TEAM.filter((m) => m.name);
+  if (team.length === 0) return null;
+
+  return (
+    <p className="site-footer__credit">
+      Built with care by{' '}
+      {team.map((m, i) => (
+        <Fragment key={m.name}>
+          {i > 0 && (i === team.length - 1 ? ' and ' : ', ')}
+          {m.url ? (
+            <a href={m.url} target="_blank" rel="noopener noreferrer" title={`${m.name} on LinkedIn`}>
+              <LinkedInIcon />
+              {m.name}
+            </a>
+          ) : (
+            <strong>{m.name}</strong>
+          )}
+        </Fragment>
+      ))}
+    </p>
+  );
+}
+
 export default function Footer() {
   const [contactOpen, setContactOpen] = useState(false);
   const contactRef = useRef(null);
+  const { pathname } = useLocation();
+
+  function handleLogoClick(event) {
+    if (pathname === '/') {
+      event.preventDefault();
+      scrollToTop();
+    }
+  }
 
   useEffect(() => {
     if (!contactOpen) return undefined;
@@ -144,7 +194,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="site-footer__inner">
         <div className="site-footer__brand">
-          <Link to="/" className="site-footer__logo-link" aria-label="DevCompass home">
+          <Link to="/" className="site-footer__logo-link" aria-label="DevCompass home" onClick={handleLogoClick}>
             <span className="site-footer__logo">
               <CompassIcon />
             </span>
@@ -153,15 +203,16 @@ export default function Footer() {
           <p className="site-footer__built">DevCompass helps junior developers organize their projects, manage tasks, and track their progress, all in one simple workspace.</p>
         </div>
 
-        <nav className="site-footer__column" aria-label="Resources">
-          <p className="site-footer__heading">Resources</p>
-          {RESOURCES.map((link) => (
+        <nav className="site-footer__column" aria-label="Product">
+          <p className="site-footer__heading">Product</p>
+          {PRODUCT.map((link) => (
             <FooterLink key={link.label} {...link} />
           ))}
         </nav>
 
         <div className="site-footer__column">
           <p className="site-footer__heading">Support &amp; help</p>
+          <FooterLink label="FAQ" to="/faq" />
           <div className="site-footer__contact" ref={contactRef}>
             <button
               type="button"
@@ -193,21 +244,17 @@ export default function Footer() {
               </div>
             )}
           </div>
-          <FooterLink label="FAQ" to="/faq" />
+          <FooterLink label="Suggestions & complaints" href={SUGGESTIONS_URL} />
         </div>
-
-        <nav className="site-footer__column" aria-label="About DevCompass">
-          <p className="site-footer__heading">About DevCompass</p>
-          {ABOUT.map((link) => (
-            <FooterLink key={link.label} {...link} />
-          ))}
-        </nav>
       </div>
 
       <div className="site-footer__bottom">
-        <p className="site-footer__copy">
-          © {new Date().getFullYear()} DevCompass. All rights reserved.
-        </p>
+        <div className="site-footer__bottom-left">
+          <p className="site-footer__copy">
+            © {new Date().getFullYear()} DevCompass. All rights reserved.
+          </p>
+          <Credit />
+        </div>
         <div className="site-footer__socials">
           {SOCIALS.map((social) => (
             <SocialLink key={social.label} {...social} />
