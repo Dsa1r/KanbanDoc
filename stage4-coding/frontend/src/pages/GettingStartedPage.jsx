@@ -185,9 +185,10 @@ export default function GettingStartedPage() {
           <section id="workflow" className="guide__section">
             <p className="guide__label">Understand your workflow</p>
             <h2 className="guide__heading">Track each task by its status.</h2>
-             <ol className="guide__flow">
-              {STATUSES.map((status) => (
+            <ol className="guide__flow">
+              {STATUSES.map((status, index) => (
                 <li key={status.title} className="guide__flow-item">
+                  <span className="guide__flow-number">{String(index + 1).padStart(2, '0')}</span>
                   <strong className="guide__flow-title">{status.title}</strong>
                   <p className="guide__flow-text">{status.text}</p>
                 </li>
@@ -195,7 +196,7 @@ export default function GettingStartedPage() {
             </ol>
           </section>
 
-           <Link to="/dashboard" className="guide__next">
+          <Link to="/dashboard" className="guide__next">
             <span>
               <span className="guide__next-label">Ready when you are</span>
               <span className="guide__next-title">Make your next step clear.</span>
