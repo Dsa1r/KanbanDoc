@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-<h1 align="center">DevCompass</h1>
+
 <p align="center"><b>A Smarter, Simpler Workflow for Junior Developers</b></p>
 
 
