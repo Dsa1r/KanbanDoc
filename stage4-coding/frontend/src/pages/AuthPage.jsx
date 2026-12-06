@@ -81,13 +81,6 @@ export default function AuthPage() {
           <div className="auth-panel__inner">
             <p className="auth-eyebrow">{isSignup ? 'Start your first project' : 'Welcome back'}</p>
             <h2 className="auth-title">{isSignup ? 'Create your account' : 'Log in to DevCompass'}</h2>
-            <span className="auth-rule" />
-            <p className="auth-sub">
-              {isSignup
-                ? 'Set up your workspace in a minute and get your first next step.'
-                : 'Pick up right where you left off.'}
-            </p>
-
             <div className="auth-tabs" role="tablist">
               <button
                 type="button"
