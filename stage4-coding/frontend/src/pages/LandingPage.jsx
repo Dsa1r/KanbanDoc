@@ -86,7 +86,7 @@ const TEAM = [
   {
     name: 'Noura Alosaimi',
     initials: 'NA',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/noura-alosaimi-f1',
     github: 'https://github.com/nourafah1',
   },
 ];

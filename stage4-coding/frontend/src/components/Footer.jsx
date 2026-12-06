@@ -16,7 +16,7 @@ const RESOURCES = [
 const TEAM = [
   { name: 'Reema Alshahrani', url: 'https://www.linkedin.com/in/reema-alshahrani-56993236a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app' },
   { name: 'Dana Alqwaifel', url: 'https://www.linkedin.com/in/dana-alqwaifel-b0b508268?utm_source=share_via&utm_content=profile&utm_medium=member_ios' },
-  { name: 'Noura Alosaimi', url: 'https://www.linkedin.com/in/dana-alqwaifel-b0b508268?utm_source=share_via&utm_content=profile&utm_medium=member_ios' },
+  { name: 'Noura Alosaimi', url: 'https://www.linkedin.com/in/noura-alosaimi-f1' },
 
 ];
 
