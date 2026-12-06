@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { CompassIcon } from './Icons.jsx';
 import './Footer.css';
@@ -6,13 +6,10 @@ import './Footer.css';
 const CONTACT_EMAIL = 'devcompass.support@gmail.com';
 const X_HANDLE = 'Devcompass_App';
 const X_URL = `https://x.com/${X_HANDLE}`;
-const GITHUB_URL = 'https://github.com/Dsa1r/KanbanDoc';
 const SUGGESTIONS_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Suggestion / Complaint')}`;
 
-const PRODUCT = [
+const RESOURCES = [
   { label: 'Home', to: '/' },
-  { label: 'Projects', to: '/dashboard' },
-  { label: 'Roadmap', to: '/roadmap' },
   { label: 'Getting started', to: '/getting-started' },
 ];
 
@@ -33,15 +30,6 @@ function XIcon({ size = 16 }) {
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
       strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M4 4l16 16M20 4L4 20" />
-    </svg>
-  );
-}
-
-function GitHubIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
     </svg>
   );
 }
@@ -68,7 +56,7 @@ function MailIcon() {
 
 const SOCIALS = [
   { label: 'X', url: X_URL, Icon: XIcon },
-  { label: 'GitHub', url: GITHUB_URL, Icon: GitHubIcon },
+  { label: 'LinkedIn', url: '', Icon: LinkedInIcon }, // add the DevCompass LinkedIn page URL when it exists
 ];
 
 function SocialLink({ label, url, Icon }) {
@@ -133,27 +121,33 @@ function FooterLink({ label, to, href }) {
   );
 }
 
-function Credit() {
+function TeamColumn() {
   const team = TEAM.filter((m) => m.name);
   if (team.length === 0) return null;
 
   return (
-    <p className="site-footer__credit">
-      Built with care by{' '}
-      {team.map((m, i) => (
-        <Fragment key={m.name}>
-          {i > 0 && (i === team.length - 1 ? ' and ' : ', ')}
-          {m.url ? (
-            <a href={m.url} target="_blank" rel="noopener noreferrer" title={`${m.name} on LinkedIn`}>
-              <LinkedInIcon />
-              {m.name}
-            </a>
-          ) : (
-            <strong>{m.name}</strong>
-          )}
-        </Fragment>
-      ))}
-    </p>
+    <div className="site-footer__column">
+      <p className="site-footer__heading">Built with care by</p>
+      {team.map((m) =>
+        m.url ? (
+          <a
+            key={m.name}
+            className="site-footer__link site-footer__person"
+            href={m.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`${m.name} on LinkedIn`}
+          >
+            <LinkedInIcon />
+            {m.name}
+          </a>
+        ) : (
+          <span key={m.name} className="site-footer__link site-footer__person site-footer__person--plain">
+            {m.name}
+          </span>
+        )
+      )}
+    </div>
   );
 }
 
@@ -203,9 +197,9 @@ export default function Footer() {
           <p className="site-footer__built">DevCompass helps junior developers organize their projects, manage tasks, and track their progress, all in one simple workspace.</p>
         </div>
 
-        <nav className="site-footer__column" aria-label="Product">
-          <p className="site-footer__heading">Product</p>
-          {PRODUCT.map((link) => (
+        <nav className="site-footer__column" aria-label="Resources">
+          <p className="site-footer__heading">Resources</p>
+          {RESOURCES.map((link) => (
             <FooterLink key={link.label} {...link} />
           ))}
         </nav>
@@ -246,15 +240,14 @@ export default function Footer() {
           </div>
           <FooterLink label="Suggestions & complaints" href={SUGGESTIONS_URL} />
         </div>
+
+        <TeamColumn />
       </div>
 
       <div className="site-footer__bottom">
-        <div className="site-footer__bottom-left">
-          <p className="site-footer__copy">
-            © {new Date().getFullYear()} DevCompass. All rights reserved.
-          </p>
-          <Credit />
-        </div>
+        <p className="site-footer__copy">
+          © {new Date().getFullYear()} DevCompass. All rights reserved.
+        </p>
         <div className="site-footer__socials">
           {SOCIALS.map((social) => (
             <SocialLink key={social.label} {...social} />
