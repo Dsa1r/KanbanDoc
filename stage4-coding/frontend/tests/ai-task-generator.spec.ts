@@ -401,6 +401,6 @@ test.describe('AI task generator: real backend', () => {
     await fillQuestions(dialog);
     await dialog.getByRole('button', { name: 'Generate tasks' }).click();
     await expect(dialog).toBeHidden({ timeout: 180_000 });
-    await expect(page.getByText(/next up/i).first()).toBeVisible({ timeout: 30_000 });
+     await expect(page.getByRole('region', { name: 'Next task' })).toBeVisible({ timeout: 30_000 });
   });
 });
