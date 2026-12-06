@@ -29,7 +29,6 @@ export default function PhasePanel({ phase }) {
             <p className="panel__eyebrow">Phase {phase.id} of {PHASES.length}</p>
             <h2 className="panel__title">{phase.name}</h2>
           </div>
-          <span className="panel__badge">{String(phase.id).padStart(2, '0')}</span>
         </div>
         <span className="panel__rule" />
         <p className="panel__summary">{phase.summary}</p>
