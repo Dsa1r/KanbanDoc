@@ -60,8 +60,9 @@
 }
 
 .site-header__name {
-  font-family: var(--font-serif, Georgia, serif);
-  font-size: 20px;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 400;
 }
 
 /* ---------- Center: links ---------- */
