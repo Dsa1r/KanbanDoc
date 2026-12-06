@@ -235,6 +235,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 999px;
+  align-self: flex-start;
 }
 
 .landing__badge-icon {
