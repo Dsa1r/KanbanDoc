@@ -45,7 +45,7 @@ test.describe('Roadmap page', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: 'From raw data to a real product.' }),
     ).toBeVisible();
-    await expect(page.getByText(`${phases.length} phases · guided`)).toBeVisible();
+    await expect(page.getByText('Your build journey')).toBeVisible();
   });
 
   test('the journey has the three stages in order: Database, Backend, Frontend', async () => {
