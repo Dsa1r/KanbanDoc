@@ -87,7 +87,6 @@
   width: 38px;
   height: 1px;
   margin: 10px auto 28px;
-  background: var(--gold);
 }
 
 .lp__lead {
@@ -260,7 +259,6 @@
   width: 38px;
   height: 1px;
   margin: 10px 0 18px;
-  background: var(--gold);
 }
 
 .panel__summary {
@@ -324,7 +322,6 @@
   width: 38px;
   height: 1px;
   margin: 8px 0 20px 28px;
-  background: var(--gold);
 }
 
 .panel__text {
