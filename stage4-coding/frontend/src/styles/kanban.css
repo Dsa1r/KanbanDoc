@@ -14,8 +14,8 @@
   --color-track: #ece4d6;
   --color-dark-green: #2f4a3a;
 
-  --font-heading: 'Newsreader', Georgia, serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   min-height: 100vh;
   background: var(--color-bg);
